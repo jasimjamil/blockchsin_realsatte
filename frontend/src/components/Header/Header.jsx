@@ -35,7 +35,16 @@ const Header = () => {
 
   const toggleMenu = () => menuRef.current.classList.toggle("active__menu");
 
-  const links = wallet.isRegistrar ? [...NAV__LINKS, { display: "Registrar", url: "/registrar" }] : NAV__LINKS;
+  // In Demo Mode the Registrar tab is always shown (clicking it switches to the demo Registrar role).
+  const showRegistrar = wallet.isRegistrar || wallet.demoAvailable;
+  const links = showRegistrar ? [...NAV__LINKS, { display: "Registrar", url: "/registrar" }] : NAV__LINKS;
+
+  const onNavClick = (item) => {
+    if (item.url === "/registrar" && wallet.demoAvailable && wallet.isDemo && wallet.demoRole !== "registrar") {
+      wallet.selectMode("registrar");
+    }
+    toggleMenu();
+  };
 
   return (
     <header className="header" ref={headerRef}>
@@ -52,7 +61,7 @@ const Header = () => {
                   <NavLink
                     to={item.url}
                     className={({ isActive }) => (isActive ? "active nav__link" : "nav__link")}
-                    onClick={toggleMenu}
+                    onClick={() => onNavClick(item)}
                   >
                     {item.display}
                   </NavLink>
