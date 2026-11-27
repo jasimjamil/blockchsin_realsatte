@@ -5,8 +5,8 @@ import { motion } from "framer-motion";
 import { MapContainer, TileLayer, CircleMarker, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { isAddress, parseEther } from "ethers";
-import { toast } from "react-toastify";
 import { useWallet } from "../../context/WalletContext";
+import { useTx } from "../../context/TxContext";
 import { CITY_COORDS, CONTRACT_ADDRESS, explorerAddress, explorerTx } from "../../blockchain/config";
 import { fetchHistory, formatAvax, formatDate, getWriteContract, readableError } from "../../blockchain/contract";
 import { loadPropertyView } from "../../services/propertyView";
@@ -17,6 +17,7 @@ import "../Milkiyat/milkiyat.css";
 const ShowDetails = () => {
   const { id } = useParams();
   const wallet = useWallet();
+  const runTx = useTx();
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
   const [price, setPrice] = useState("");
@@ -38,18 +39,18 @@ const ShowDetails = () => {
     load();
   }, [load]);
 
-  const send = async (label, makeTx) => {
+  const send = async (title, success, makeTx) => {
     setBusy(true);
     try {
-      const contract = getWriteContract(await wallet.getSigner());
-      const tx = await makeTx(contract);
-      toast.info("Transaction sent. Waiting for confirmation…");
-      const receipt = await tx.wait();
-      setLastTx(receipt.hash);
-      toast.success(label);
-      await load();
-    } catch (err) {
-      toast.error(readableError(err));
+      const receipt = await runTx({
+        title,
+        success,
+        send: async () => makeTx(getWriteContract(await wallet.getSigner())),
+      });
+      if (receipt) {
+        setLastTx(receipt.hash);
+        await load();
+      }
     } finally {
       setBusy(false);
     }
@@ -162,7 +163,11 @@ const ShowDetails = () => {
                     <button
                       className="mk-btn mk-btn-primary"
                       disabled={busy || !(Number(price) > 0)}
-                      onClick={() => send("Listed for sale", (c) => c.listForSale(property.tokenId, parseEther(price)))}
+                      onClick={() =>
+                        send("Listing property for sale", `Listed for sale at ${price} AVAX`, (c) =>
+                          c.listForSale(property.tokenId, parseEther(price))
+                        )
+                      }
                     >
                       List
                     </button>
@@ -173,7 +178,7 @@ const ShowDetails = () => {
                 <button
                   className="mk-btn mk-btn-ghost mk-btn-block"
                   disabled={busy}
-                  onClick={() => send("Listing cancelled", (c) => c.cancelListing(property.tokenId))}
+                  onClick={() => send("Cancelling the listing", "Listing cancelled", (c) => c.cancelListing(property.tokenId))}
                 >
                   Cancel listing
                 </button>
@@ -184,8 +189,10 @@ const ShowDetails = () => {
                     className="mk-btn mk-btn-success mk-btn-block"
                     disabled={busy}
                     onClick={() =>
-                      send("Purchase complete. You are now the owner!", (c) =>
-                        c.buy(property.tokenId, { value: property.priceWei })
+                      send(
+                        "Buying with escrow",
+                        "Purchase complete. You are now the owner! Payment went to the seller in the same transaction.",
+                        (c) => c.buy(property.tokenId, { value: property.priceWei })
                       )
                     }
                   >
@@ -241,7 +248,7 @@ const ShowDetails = () => {
                   className="mk-btn mk-btn-success mk-btn-block"
                   disabled={busy || !isAddress(newOwner)}
                   onClick={() =>
-                    send("Ownership transferred by registrar", (c) =>
+                    send("Registrar transfer", `Ownership transferred by registrar (${reason}).`, (c) =>
                       c.registrarTransfer(property.tokenId, newOwner, reason)
                     )
                   }

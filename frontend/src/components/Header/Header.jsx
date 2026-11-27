@@ -3,7 +3,7 @@ import { Container } from "reactstrap";
 import { NavLink, Link } from "react-router-dom";
 import logoImage from '../../assets/images/logo-removebg-preview.png';
 import { useWallet } from "../../context/WalletContext";
-import { CHAIN } from "../../blockchain/config";
+import { CHAIN, CONTRACT_ADDRESS, explorerAddress } from "../../blockchain/config";
 import { shortAddress } from "../../blockchain/contract";
 import "./header.css";
 
@@ -75,7 +75,17 @@ const Header = () => {
               ))}
             </ul>
           </div>
-          <div className="nav__right d-flex align-items-center">
+          <div className="nav__right d-flex align-items-center gap-2">
+            <a
+              className={`network-pill ${CHAIN.chainId === 31337 ? "network-pill--local" : ""}`}
+              href={explorerAddress(CONTRACT_ADDRESS) || undefined}
+              target="_blank"
+              rel="noreferrer"
+              title={`Connected to ${CHAIN.name}. Click to see the smart contract.`}
+            >
+              <span className="network-dot" />
+              <span className="network-label">{CHAIN.chainId === 31337 ? "Local chain" : "Fuji"}</span>
+            </a>
             <button
               className="btn d-flex align-items-center gap-2"
               onClick={onWalletClick}
@@ -84,7 +94,7 @@ const Header = () => {
               <i className="ri-wallet-line"></i>
               <span style={{ color: "#fff" }}>{walletLabel}</span>
               {wallet.isRegistrar && wallet.onRightChain && (
-                <span className="mk-badge mk-badge-approved" style={{ marginLeft: 4 }}>Registrar</span>
+                <span className="mk-badge mk-badge-approved wallet-role" style={{ marginLeft: 4 }}>Registrar</span>
               )}
             </button>
             <span className="mobile__menu" onClick={toggleMenu}>

@@ -2,7 +2,7 @@
 
 **Tamper-proof property registry on Avalanche.** Built for the Avalanche Team1 × GDGoC GIKI BASECAMP hackathon.
 
-**Track:** 🏦 Real World Assets (RWA) · 🖼 NFTs & Digital Ownership
+**Tracks:** 🏦 Real-World Assets (RWA) · 🇵🇰 Social Impact · 🖼 Gaming & NFTs (ownership platforms)
 
 ## The problem
 In Pakistan, fake registries, plots sold to several buyers, housing-society file scams and slow paper-based transfers cause huge losses and endless court cases. Paper records can be changed. Blockchain records can't.
@@ -22,7 +22,7 @@ Built-in fraud protection (enforced by the smart contract):
 
 ## Smart contract
 - `contracts/contracts/MilkiyatRegistry.sol` (Solidity 0.8.24, OpenZeppelin ERC-721 + AccessControl + ReentrancyGuard)
-- **Fuji address:** _see `frontend/src/blockchain/addresses.json`_
+- **Fuji address:** [`0xbDAb5D608B166a8a5E248436025D401D47B95293`](https://subnets-test.avax.network/c-chain/address/0xbDAb5D608B166a8a5E248436025D401D47B95293) (Avalanche Fuji C-Chain)
 - Tests: `cd contracts && npm install && npx hardhat test`
 
 ## Project structure

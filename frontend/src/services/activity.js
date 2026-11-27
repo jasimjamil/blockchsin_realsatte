@@ -18,3 +18,14 @@ export async function loadRecentActivity({ maxProperties = 20, limit = 8 } = {})
     .sort((a, b) => b.timestamp - a.timestamp)
     .slice(0, limit);
 }
+
+/** Headline numbers for the home page, read live from the contract. */
+export async function loadStats({ maxProperties = 50 } = {}) {
+  const c = getReadContract();
+  const [totalBn, listed] = await Promise.all([c.totalProperties(), c.listedProperties()]);
+  const total = Number(totalBn);
+  const ids = Array.from({ length: Math.min(total, maxProperties) }, (_, i) => total - i);
+  const histories = await Promise.all(ids.map((id) => fetchHistory(id)));
+  const transfers = histories.reduce((sum, h) => sum + Math.max(0, h.length - 1), 0);
+  return { total, forSale: listed.length, transfers };
+}

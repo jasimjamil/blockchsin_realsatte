@@ -4,6 +4,7 @@ import './index.css';
 import App from './App';
 import { HashRouter as Router } from "react-router-dom";
 import { WalletProvider } from "./context/WalletContext";
+import { TxProvider } from "./context/TxContext";
 import "bootstrap/dist/css/bootstrap.css";
 import "remixicon/fonts/remixicon.css";
 
@@ -12,7 +13,9 @@ root.render(
   <React.StrictMode>
     <Router>
       <WalletProvider>
-        <App />
+        <TxProvider>
+          <App />
+        </TxProvider>
       </WalletProvider>
     </Router>
   </React.StrictMode>

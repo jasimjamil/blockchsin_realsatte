@@ -1,133 +1,57 @@
 import React from "react";
-import { Container, Row, Col, ListGroup, ListGroupItem } from "reactstrap";
+import { Container } from "reactstrap";
 import { Link } from "react-router-dom";
+import { CHAIN, CONTRACT_ADDRESS, explorerAddress } from "../../blockchain/config";
+import { shortAddress } from "../../blockchain/contract";
 import "./footer.css";
 
-const MY__ACCOUNT = [
-  { display: "Register Property", url: "/addasset" },
-  { display: "My Properties", url: "/assets" },
+const LINKS = [
   { display: "Verify a Plot", url: "/verify" },
+  { display: "Register Property", url: "/addasset" },
   { display: "Marketplace", url: "/market" },
+  { display: "My Properties", url: "/assets" },
 ];
 
-const RESOURCES = [
-  {
-    display: "Help Center",
-    url: "#",
-  },
-  {
-    display: "Partner",
-    url: "#",
-  },
-  {
-    display: "Community",
-    url: "#",
-  },
-  {
-    display: "Activity",
-    url: "#",
-  },
-];
-
-const COMPANY = [
-  {
-    display: "About",
-    url: "#",
-  },
-  {
-    display: "Career",
-    url: "#",
-  },
-  {
-    display: "Ranking",
-    url: "#",
-  },
-  {
-    display: "Contact Us",
-    url: "/contact",
-  },
-];
-const Footer = () => {
-  return (
-    <footer className="footer">
-      <Container>
-        <Row>
-          <Col xs="12" className="mb-4">
-            <div className="logo">
-              <h2 className="d-flex gap-2 align-items-center justify-content-center">
-                <span className="logo-icon">
-                  <i className="ri-shield-check-fill"></i>
-                </span>
-                Milkiyat
-              </h2>
-            </div>
-            <p className="description text-center">Tamper-proof property registry on Avalanche</p>
-          </Col>
-          <Col xs="6" className="mb-4">
-            <h5 className="footer-heading">My Accounts</h5>
-            <ListGroup className="list__group">
-              {MY__ACCOUNT.map((item, index) => (
-                <ListGroupItem key={index} className="list__item">
-                  <Link to={item.url}>{item.display}</Link>
-                </ListGroupItem>
-              ))}
-            </ListGroup>
-          </Col>
-          <Col xs="6" className="mb-4">
-            <h5 className="footer-heading">Resources</h5>
-            <ListGroup className="list__group">
-              {RESOURCES.map((item, index) => (
-                <ListGroupItem key={index} className="list__item">
-                  <Link to={item.url}>{item.display}</Link>
-                </ListGroupItem>
-              ))}
-            </ListGroup>
-          </Col>
-          <Col xs="6" className="mb-4">
-            <h5 className="footer-heading">Company</h5>
-            <ListGroup className="list__group">
-              {COMPANY.map((item, index) => (
-                <ListGroupItem key={index} className="list__item">
-                  <Link to={item.url}>{item.display}</Link>
-                </ListGroupItem>
-              ))}
-            </ListGroup>
-          </Col>
-          <Col xs="12" className="mb-4">
-            <h5 className="footer-heading text-center">Newsletter</h5>
-            <div className="newsletter-container">
-              <input type="text" className="newsletter" placeholder="Email" />
-              <button className="subscribe-btn">Subscribe</button>
-            </div>
-            <div className="social__links">
-              <span>
-                <Link to="#">
-                  <i className="ri-github-fill"></i>
-                </Link>
-              </span>
-              <span>
-                <Link to="#">
-                  <i className="ri-instagram-fill"></i>
-                </Link>
-              </span>
-              <span>
-                <Link to="#">
-                  <i className="ri-linkedin-box-fill"></i>
-                </Link>
-              </span>
-            </div>
-          </Col>
-        </Row>
-        <Row>
-          <Col xs="12" className="mt-4 text-center">
-            <p className="copyright">
-              &copy; {new Date().getFullYear()} Milkiyat · Built on Avalanche
-            </p>
-          </Col>
-        </Row>
-      </Container>
-    </footer>
-  );
-};
+const Footer = () => (
+  <footer className="footer">
+    <Container>
+      <div className="mk-footer">
+        <div>
+          <h2 className="d-flex gap-2 align-items-center" style={{ color: "#fff", marginBottom: 6 }}>
+            <span className="logo-icon">
+              <i className="ri-shield-check-fill"></i>
+            </span>
+            Milkiyat
+          </h2>
+          <p className="description" style={{ margin: 0 }}>
+            Tamper-proof property registry for Pakistan, on Avalanche.
+          </p>
+        </div>
+        <ul className="mk-footer-links">
+          {LINKS.map((item) => (
+            <li key={item.url}>
+              <Link to={item.url}>{item.display}</Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="mk-footer-bottom">
+        <span>Built on Avalanche · Team1 × GDGoC GIKI BASECAMP 2026</span>
+        {CONTRACT_ADDRESS && (
+          <span>
+            Smart contract on {CHAIN.name}:{" "}
+            {explorerAddress(CONTRACT_ADDRESS) ? (
+              <a href={explorerAddress(CONTRACT_ADDRESS)} target="_blank" rel="noreferrer" className="mk-mono">
+                {shortAddress(CONTRACT_ADDRESS)}
+              </a>
+            ) : (
+              <span className="mk-mono">{shortAddress(CONTRACT_ADDRESS)}</span>
+            )}
+          </span>
+        )}
+      </div>
+    </Container>
+  </footer>
+);
 
 export default Footer;

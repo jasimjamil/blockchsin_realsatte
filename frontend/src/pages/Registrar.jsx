@@ -5,7 +5,8 @@ import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import { useWallet } from "../context/WalletContext";
 import { explorerTx } from "../blockchain/config";
-import { getWriteContract, readableError, shortAddress } from "../blockchain/contract";
+import { getReadContract, getWriteContract, readableError, shortAddress } from "../blockchain/contract";
+import { useTx } from "../context/TxContext";
 import { listApplications, saveOffchainProperty, updateApplication } from "../services/store";
 import { placeholderImage } from "../services/propertyView";
 import { openFile } from "../utils/openFile";
@@ -39,6 +40,7 @@ const registerInput = (app) => ({
 
 const Registrar = () => {
   const wallet = useWallet();
+  const runTx = useTx();
   const [apps, setApps] = useState(null);
   const [tab, setTab] = useState("pending");
   const [busyId, setBusyId] = useState("");
@@ -56,23 +58,31 @@ const Registrar = () => {
     load();
   }, [load]);
 
+  const tokenIdFrom = (receipt) => {
+    const iface = getReadContract().interface;
+    const event = receipt.logs
+      .map((log) => {
+        try {
+          return iface.parseLog(log);
+        } catch {
+          return null;
+        }
+      })
+      .find((e) => e && e.name === "PropertyRegistered");
+    return Number(event.args.tokenId);
+  };
+
   const approve = async (app) => {
     setBusyId(app.id);
     try {
-      const contract = getWriteContract(await wallet.getSigner());
-      const tx = await contract.registerProperty(app.ownerWallet, registerInput(app));
-      toast.info("Transaction sent. Waiting for Avalanche to confirm…");
-      const receipt = await tx.wait();
-      const event = receipt.logs
-        .map((log) => {
-          try {
-            return contract.interface.parseLog(log);
-          } catch {
-            return null;
-          }
-        })
-        .find((e) => e && e.name === "PropertyRegistered");
-      const tokenId = Number(event.args.tokenId);
+      const receipt = await runTx({
+        title: `Recording plot ${app.plotId} on Avalanche`,
+        errorTitle: "Could not record the property",
+        send: async () => getWriteContract(await wallet.getSigner()).registerProperty(app.ownerWallet, registerInput(app)),
+        success: (r) => `Registered on Avalanche as Deed #${tokenIdFrom(r)}. This record can never be changed or deleted.`,
+      });
+      if (!receipt) return;
+      const tokenId = tokenIdFrom(receipt);
 
       await saveOffchainProperty(tokenId, {
         title: `${app.propertyType || "Property"} in ${app.location}`,
@@ -84,7 +94,6 @@ const Registrar = () => {
         applicationId: app.id,
       });
       await updateApplication(app.id, { status: "approved", tokenId, txHash: receipt.hash });
-      toast.success(`Registered on Avalanche as Deed #${tokenId}`);
       await load();
     } catch (err) {
       toast.error(readableError(err));
@@ -110,12 +119,12 @@ const Registrar = () => {
   const duplicateTest = async (app) => {
     setBusyId(app.id);
     try {
-      const contract = getWriteContract(await wallet.getSigner());
-      const tx = await contract.registerProperty(app.ownerWallet, registerInput(app));
-      await tx.wait();
-      toast.warn("Unexpected: the duplicate was accepted");
-    } catch (err) {
-      toast.error(`Blocked by smart contract: ${readableError(err)}`);
+      await runTx({
+        title: `Fraud test: registering plot ${app.plotId} a second time`,
+        errorTitle: "Blocked by smart contract",
+        send: async () => getWriteContract(await wallet.getSigner()).registerProperty(app.ownerWallet, registerInput(app)),
+        success: "Unexpected: the duplicate was accepted",
+      });
     } finally {
       setBusyId("");
     }

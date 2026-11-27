@@ -114,3 +114,40 @@
   opacity: 0.8;
   font-size: 0.8rem;
 }
+/* Milkiyat footer */
+.mk-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.mk-footer-links {
+  display: flex;
+  gap: 26px;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.mk-footer-links a {
+  color: #d6d6e2;
+  text-decoration: none;
+}
+.mk-footer-links a:hover {
+  color: #e250e5;
+}
+.mk-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 18px;
+  color: #9a9ab0;
+  font-size: 0.85rem;
+}
+.mk-footer-bottom a {
+  color: #6ff0b9;
+}
