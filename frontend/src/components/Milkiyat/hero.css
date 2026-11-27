@@ -1,0 +1,311 @@
+.mk-hero {
+  padding: 170px 0 70px;
+  color: #fff;
+}
+.mk-hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+@media (max-width: 960px) {
+  .mk-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 70px;
+  }
+}
+.mk-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 8px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffd1c8;
+  background: rgba(232, 65, 66, 0.12);
+  border: 1px solid rgba(232, 65, 66, 0.35);
+}
+.mk-hero-title {
+  font-size: clamp(2.4rem, 5vw, 3.9rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.05;
+  letter-spacing: -0.035em !important;
+  margin: 22px 0 18px;
+  color: #fff;
+}
+.mk-hero-title span {
+  background: linear-gradient(135deg, #e84142 0%, #ff8a5c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.mk-hero-sub {
+  font-size: 1.12rem;
+  line-height: 1.65;
+  color: #aeb6c4 !important;
+  max-width: 560px;
+}
+.mk-hero-ctas {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+.mk-btn-lg {
+  padding: 14px 26px;
+  font-size: 1rem;
+}
+.mk-hero-trust {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  margin: 28px 0 0;
+  color: #c3c9d4;
+  font-size: 0.92rem;
+}
+.mk-hero-trust i {
+  color: #22c55e;
+  margin-right: 4px;
+}
+
+/* digital deed card */
+.mk-deed-wrap {
+  position: relative;
+  padding: 30px 20px 46px;
+}
+.mk-deed {
+  position: relative;
+  max-width: 470px;
+  margin: 0 auto;
+  border-radius: 22px;
+  padding: 26px;
+  background: linear-gradient(160deg, #1b202c 0%, #12151d 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(232, 65, 66, 0.15), 0 0 80px rgba(232, 65, 66, 0.15);
+}
+.mk-deed::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  border-radius: 22px 22px 0 0;
+  background: linear-gradient(90deg, #e84142, #ff8a5c);
+}
+.mk-deed-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.mk-deed-kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  color: #ff8a73;
+}
+.mk-deed-no {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-top: 2px;
+}
+.mk-deed-verified {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  border-radius: 50px;
+  padding: 4px 10px;
+}
+.mk-deed-plot {
+  margin: 22px 0 18px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.mk-deed-plot span,
+.mk-deed-grid span {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #8b94a5;
+}
+.mk-deed-plot strong {
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+}
+.mk-deed-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 18px;
+}
+.mk-deed-grid strong {
+  font-size: 0.95rem;
+}
+.mk-deed-chain {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 22px 0 16px;
+}
+.mk-deed-chain .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+.mk-deed-chain .dot.live {
+  background: #e84142;
+  box-shadow: 0 0 0 4px rgba(232, 65, 66, 0.25);
+}
+.mk-deed-chain .line {
+  width: 34px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+}
+.mk-deed-chain small {
+  margin-left: 10px;
+  color: #98a2b3;
+}
+.mk-deed-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.78rem;
+  color: #8b94a5;
+}
+.mk-deed-net {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #e5e7eb;
+  font-weight: 600;
+}
+.mk-deed-live {
+  position: absolute;
+  top: -12px;
+  right: 22px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #fff;
+  background: #e84142;
+  border-radius: 50px;
+  padding: 3px 10px;
+}
+.mk-float {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(22, 26, 35, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+  white-space: nowrap;
+}
+.mk-float-ok {
+  top: 6px;
+  left: -6px;
+  color: #4ade80;
+}
+.mk-float-bad {
+  bottom: 0;
+  left: 0;
+  color: #ff7b7b;
+}
+.mk-float-esc {
+  bottom: 0;
+  right: 0;
+  color: #fbbf24;
+}
+@media (max-width: 560px) {
+  .mk-float {
+    display: none;
+  }
+}
+
+/* how it works */
+.mk-how {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  position: relative;
+}
+@media (max-width: 900px) {
+  .mk-how {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.mk-how-step {
+  position: relative;
+  padding: 22px;
+  border-radius: 16px;
+  background: #161a23;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.mk-how-step:hover {
+  color: #fff;
+  transform: translateY(-3px);
+  border-color: rgba(232, 65, 66, 0.5);
+}
+.mk-how-num {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  background: linear-gradient(135deg, #e84142, #ff6b4a);
+  margin-bottom: 14px;
+}
+.mk-how-role {
+  float: right;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #98a2b3;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50px;
+  padding: 2px 9px;
+}
+.mk-section-title {
+  color: #fff;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  font-size: clamp(1.7rem, 3vw, 2.3rem) !important;
+}
+.mk-section-kicker {
+  color: #ff8a73;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* final call to action */
+.mk-cta {
+  margin: 30px 0 70px;
+  border-radius: 24px;
+  padding: 46px;
+  text-align: center;
+  color: #fff;
+  background: radial-gradient(600px 220px at 50% 0%, rgba(232, 65, 66, 0.35), transparent 70%), #161a23;
+  border: 1px solid rgba(232, 65, 66, 0.3);
+}

@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useWallet } from "../../context/WalletContext";
+import "./hero.css";
 import { Container } from "reactstrap";
 import { CHAIN, CONTRACT_ADDRESS, IS_DEPLOYED, explorerAddress } from "../../blockchain/config";
 import { formatAvax, formatDate, getReadContract, shortAddress } from "../../blockchain/contract";
@@ -18,16 +20,17 @@ const PROBLEMS = [
 export const ProblemSection = () => (
   <section style={{ padding: "50px 0" }}>
     <Container>
-      <h3 className="text-center" style={{ color: "#fff", marginBottom: 8 }}>
-        The problem Milkiyat solves
-      </h3>
+      <div className="text-center mk-section-kicker">The problem</div>
+      <h2 className="text-center mk-section-title" style={{ margin: "6px 0 8px" }}>
+        Paper land records can be changed
+      </h2>
       <p className="text-center mk-muted" style={{ marginBottom: 30 }}>
         Land disputes fill Pakistan's courts. Paper records can be changed. Blockchain records can't.
       </p>
       <div className="mk-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
         {PROBLEMS.map((p) => (
           <div className="mk-card" key={p.title} style={{ color: "#fff" }}>
-            <i className={p.icon} style={{ fontSize: "2rem", color: "#e250e5" }} />
+            <i className={p.icon} style={{ fontSize: "2rem", color: "#e84142" }} />
             <h5 style={{ marginTop: 10 }}>{p.title}</h5>
             <p className="mk-muted" style={{ margin: 0 }}>
               {p.text}
@@ -62,7 +65,8 @@ export const RecentProperties = () => {
       <Container>
         <div className="d-flex justify-content-between align-items-end flex-wrap gap-2" style={{ marginBottom: 24 }}>
           <div>
-            <h3 style={{ color: "#fff", marginBottom: 4 }}>Latest on the blockchain</h3>
+            <div className="mk-section-kicker">On-chain now</div>
+            <h2 className="mk-section-title" style={{ margin: "4px 0 4px" }}>Latest registered properties</h2>
             <p className="mk-muted" style={{ margin: 0 }}>
               {total === null
                 ? `Live from ${CHAIN.name}`
@@ -94,7 +98,7 @@ export const RecentProperties = () => {
 };
 
 const ACTIVITY_TEXT = {
-  0: { icon: "ri-government-line", color: "#7c7ff8", verb: "Registered" },
+  0: { icon: "ri-government-line", color: "#ff6b4a", verb: "Registered" },
   1: { icon: "ri-exchange-line", color: "#1fa971", verb: "Sold" },
   2: { icon: "ri-user-shared-line", color: "#ffc371", verb: "Transferred by registrar" },
 };
@@ -115,7 +119,8 @@ export const ActivityFeed = () => {
   return (
     <section style={{ padding: "10px 0 50px" }}>
       <Container>
-        <h3 style={{ color: "#fff", marginBottom: 4 }}>Live activity</h3>
+        <div className="mk-section-kicker">Transparency</div>
+        <h2 className="mk-section-title" style={{ margin: "4px 0 4px" }}>Live activity</h2>
         <p className="mk-muted" style={{ marginBottom: 20 }}>
           Every change of ownership is public. Nothing can be hidden or edited later.
         </p>
@@ -236,9 +241,10 @@ const PROOF = [
 export const ProofSection = () => (
   <section style={{ padding: "50px 0 20px" }}>
     <Container>
-      <h3 className="text-center" style={{ color: "#fff", marginBottom: 8 }}>
-        Not just an idea
-      </h3>
+      <div className="text-center mk-section-kicker">Not just an idea</div>
+      <h2 className="text-center mk-section-title" style={{ margin: "6px 0 8px" }}>
+        Governments are already moving land records on-chain
+      </h2>
       <p className="text-center mk-muted" style={{ marginBottom: 30 }}>
         Blockchain land registries are already being adopted around the world.
       </p>
@@ -259,3 +265,66 @@ export const ProofSection = () => (
     </Container>
   </section>
 );
+
+const STEPS = [
+  { n: 1, role: "Owner", title: "Apply", text: "Upload the registry deed. Its digital fingerprint is created in the browser.", url: "/addasset" },
+  { n: 2, role: "Registrar", title: "Review & approve", text: "The land officer checks the papers and records the deed on Avalanche.", url: "/registrar" },
+  { n: 3, role: "Anyone", title: "Verify", text: "See the real owner and full history. Forged documents are caught instantly.", url: "/verify" },
+  { n: 4, role: "Buyer", title: "Buy with escrow", text: "Payment and ownership move together in one transaction.", url: "/market" },
+];
+
+export const HowItWorks = () => (
+  <section style={{ padding: "60px 0" }}>
+    <Container>
+      <div className="text-center" style={{ marginBottom: 34 }}>
+        <div className="mk-section-kicker">How it works</div>
+        <h2 className="mk-section-title" style={{ marginTop: 6 }}>
+          From paper registry to permanent record
+        </h2>
+      </div>
+      <div className="mk-how">
+        {STEPS.map((s) => (
+          <Link key={s.n} to={s.url} className="mk-how-step">
+            <span className="mk-how-role">{s.role}</span>
+            <div className="mk-how-num">{s.n}</div>
+            <h5>{s.title}</h5>
+            <p className="mk-muted" style={{ margin: 0 }}>
+              {s.text}
+            </p>
+          </Link>
+        ))}
+      </div>
+    </Container>
+  </section>
+);
+
+export const FinalCta = () => {
+  const wallet = useWallet();
+  const navigate = useNavigate();
+  const start = () => {
+    if (wallet.demoAvailable) wallet.selectMode("owner");
+    navigate("/addasset");
+  };
+  return (
+    <Container>
+      <div className="mk-cta">
+        <div className="mk-section-kicker">Try it now</div>
+        <h2 className="mk-section-title" style={{ margin: "8px 0 10px" }}>
+          See the whole flow in under a minute
+        </h2>
+        <p className="mk-muted" style={{ maxWidth: 560, margin: "0 auto 24px" }}>
+          Register a plot as the owner, approve it as the registrar, then verify it and catch a forged deed. No wallet
+          setup needed.
+        </p>
+        <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
+          <button className="mk-btn mk-btn-primary mk-btn-lg" onClick={start}>
+            Start as Owner <i className="ri-arrow-right-line" />
+          </button>
+          <Link to="/verify" className="mk-btn mk-btn-ghost mk-btn-lg">
+            Verify a plot
+          </Link>
+        </div>
+      </div>
+    </Container>
+  );
+};

@@ -19,7 +19,7 @@ const rightSwing = keyframes`
   }
 `;
 
-const BouncingBalls = ({ color = '#e250e5', width = '100px', height = '30px', duration = '0.5s' }) => {
+const BouncingBalls = ({ color = '#e84142', width = '100px', height = '30px', duration = '0.5s' }) => {
   return (
     <div
       className={css`

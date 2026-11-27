@@ -76,7 +76,6 @@ const RoleSwitcher = () => {
       <button className={`btn d-flex align-items-center gap-2 ${wallet.isDemo ? "mk-role-demo" : ""}`} onClick={() => setOpen(!open)}>
         <i className={wallet.isDemo ? current.icon : "ri-wallet-line"}></i>
         <span style={{ color: "#fff" }}>
-          {wallet.isDemo && <span className="mk-role-tag">DEMO</span>}
           {label}
         </span>
         <i className={`ri-arrow-down-s-line ${open ? "mk-rot" : ""}`} />
@@ -84,7 +83,7 @@ const RoleSwitcher = () => {
 
       {open && (
         <div className="mk-role-menu">
-          <div className="mk-role-title">Try as (no wallet needed)</div>
+          <div className="mk-role-title">Act as (no wallet needed)</div>
           {DEMO_ROLES.map((r) => (
             <button key={r.id} className={`mk-role-item ${wallet.demoRole === r.id ? "active" : ""}`} onClick={() => pickRole(r.id)}>
               <i className={r.icon} />

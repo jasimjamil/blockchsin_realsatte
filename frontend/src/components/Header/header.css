@@ -28,7 +28,7 @@
   width: 100px;
 }
 .nav__link.active {
-  color: #FF69B4; /* Pink color for active state */
+  color: #ff6b4a; /* Pink color for active state */
 }
 
 .brand-name {
@@ -90,7 +90,7 @@
   left: 0;
   width: 0;
   height: 2px;
-  background-color: #e250e5;
+  background-color: #e84142;
   transition: width 0.3s ease;
 }
 
@@ -101,12 +101,12 @@
 
 .header__shrink {
   background: #141414;
-  box-shadow: 3px 3px 6px -3px #e250e5;
+  box-shadow: 3px 3px 6px -3px #e84142;
 }
 
 .nav__right .btn {
   padding: 6px 28px;
-  border: 1px solid #5142fc;
+  border: 1px solid #e84142;
   border-radius: 50px;
   display: flex;
   align-items: center;

@@ -1,0 +1,125 @@
+/* Milkiyat theme: Avalanche-style dark UI with Avalanche red accents. Loaded last. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --mk-bg: #0b0d12;
+  --mk-bg-2: #0f1218;
+  --mk-surface: #161a23;
+  --mk-surface-2: #1d2230;
+  --mk-border: rgba(255, 255, 255, 0.08);
+  --mk-red: #e84142;
+  --mk-red-2: #ff6b4a;
+  --mk-grad: linear-gradient(135deg, #e84142 0%, #ff6b4a 100%);
+  --mk-text: #edeff3;
+  --mk-muted: #98a2b3;
+  --mk-green: #22c55e;
+}
+
+html,
+body {
+  background: var(--mk-bg) !important;
+  animation: none !important;
+  color: var(--mk-text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+body::before {
+  /* soft red glow at the top of every page */
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(1100px 480px at 75% -120px, rgba(232, 65, 66, 0.16), transparent 65%),
+    radial-gradient(900px 420px at 0% 0%, rgba(96, 165, 250, 0.06), transparent 60%);
+  z-index: 0;
+}
+#root {
+  position: relative;
+  z-index: 1;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Inter", sans-serif !important;
+  letter-spacing: -0.01em;
+}
+p {
+  opacity: 1;
+}
+
+/* header */
+.header {
+  background: rgba(11, 13, 18, 0.82) !important;
+  backdrop-filter: saturate(160%) blur(12px);
+  border-bottom: 1px solid var(--mk-border) !important;
+  box-shadow: none !important;
+}
+.header .brand-name {
+  font-family: "Inter", sans-serif !important;
+  font-weight: 800 !important;
+  font-size: 1.45rem !important;
+  letter-spacing: -0.02em;
+  background: none !important;
+  -webkit-text-fill-color: #fff !important;
+  color: #fff !important;
+  margin-left: 0 !important;
+}
+.mk-logo-mark {
+  width: 34px;
+  height: 34px;
+  margin-right: 10px;
+}
+.nav__item a {
+  color: #c9ced8 !important;
+  font-weight: 500;
+}
+.nav__item a:hover,
+.nav__link.active {
+  color: #fff !important;
+}
+.nav__link.active {
+  position: relative;
+}
+.nav__link.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--mk-grad);
+}
+.nav__right .btn {
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  background: rgba(255, 255, 255, 0.04);
+  animation: none !important;
+  border-radius: 10px !important;
+  font-weight: 600;
+}
+.nav__right .btn:hover {
+  border-color: rgba(232, 65, 66, 0.6) !important;
+}
+
+/* footer */
+.footer {
+  background: var(--mk-bg) !important;
+  border-top: 1px solid var(--mk-border);
+}
+.footer .logo-icon {
+  color: var(--mk-red);
+}
+
+/* buttons a bit more "product" */
+.mk-btn {
+  border-radius: 10px;
+}
+.mk-btn-primary {
+  box-shadow: 0 8px 24px rgba(232, 65, 66, 0.28);
+}
+.mk-card,
+.mk-stat {
+  border-color: var(--mk-border) !important;
+}

@@ -1,15 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import HeroSection from '../components/UI/HeroSection';
-import StepSection from '../components/UI/Step-section/StepSection';
 import Loader from '../components/Loader/Loader';
-import { ActivityFeed, LiveStats, ProblemSection, ProofSection, RecentProperties } from '../components/Milkiyat/HomeSections';
+import { ActivityFeed, FinalCta, HowItWorks, LiveStats, ProblemSection, ProofSection, RecentProperties } from '../components/Milkiyat/HomeSections';
+import Hero from '../components/Milkiyat/Hero';
 
 const Home = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const t = setTimeout(() => setLoading(false), 800);
+    const t = setTimeout(() => setLoading(false), 300);
     return () => clearTimeout(t);
   }, []);
 
@@ -24,13 +23,14 @@ const Home = () => {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
         >
-          <HeroSection />
+          <Hero />
           <LiveStats />
           <ProblemSection />
-          <StepSection />
+          <HowItWorks />
           <RecentProperties />
           <ActivityFeed />
           <ProofSection />
+          <FinalCta />
         </motion.div>
       )}
     </AnimatePresence>

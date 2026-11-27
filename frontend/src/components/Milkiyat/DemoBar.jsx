@@ -18,10 +18,10 @@ const DemoBar = () => {
   return (
     <div className="mk-demobar">
       <span className="mk-demobar-chip">
-        <i className="ri-flask-line" /> Demo Mode
+        <i className="ri-user-settings-line" /> Acting as
       </span>
       <span>
-        You are the <strong>{role.label}</strong> <span className="mk-mono">({shortAddress(wallet.account)})</span>.{" "}
+        <strong>{role.label}</strong> <span className="mk-mono">({shortAddress(wallet.account)})</span> ·{" "}
         {NEXT_STEP[wallet.demoRole]}
       </span>
       <span className="mk-demobar-switch">

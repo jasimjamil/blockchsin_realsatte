@@ -1,7 +1,6 @@
 import React, { useRef, useEffect } from "react";
 import { Container } from "reactstrap";
 import { NavLink, Link } from "react-router-dom";
-import logoImage from '../../assets/images/logo-removebg-preview.png';
 import { useWallet } from "../../context/WalletContext";
 import { CHAIN, CONTRACT_ADDRESS, explorerAddress } from "../../blockchain/config";
 import RoleSwitcher from "../Milkiyat/RoleSwitcher";
@@ -51,7 +50,16 @@ const Header = () => {
       <Container>
         <div className="navigation">
           <Link to="/home" className="logo" style={{ textDecoration: "none" }}>
-            <img src={logoImage} alt="Milkiyat logo" />
+            <svg className="mk-logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+              <defs>
+                <linearGradient id="mkg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stopColor="#e84142" />
+                  <stop offset="1" stopColor="#ff6b4a" />
+                </linearGradient>
+              </defs>
+              <path d="M32 4 8 13v17c0 15 10.3 26.4 24 30 13.7-3.6 24-15 24-30V13L32 4z" fill="url(#mkg)" />
+              <path d="M20 32l8 8 16-17" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
             <div className="brand-name">Milkiyat</div>
           </Link>
           <div className="nav__menu" ref={menuRef}>

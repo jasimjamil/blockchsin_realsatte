@@ -6,6 +6,7 @@ import ProfileSidebar from './components/User/ProfileSidebar';
 import '../node_modules/bootstrap/dist/css/bootstrap.min.css';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import './theme.css';
 
 function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);

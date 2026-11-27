@@ -10,7 +10,7 @@
 }
 
 .logo-icon {
-  color: #e250e5;
+  color: #e84142;
   font-size: 2.2rem;
 }
 
@@ -70,7 +70,7 @@
   border: none;
   outline: none;
   font-size: 0.9rem;
-  background: #e250e5;
+  background: #e84142;
   color: #fff;
   cursor: pointer;
   transition: background 0.3s;
@@ -100,7 +100,7 @@
 }
 
 .social__links span:hover {
-  background: #e250e5;
+  background: #e84142;
 }
 
 .social__links span a {
@@ -137,7 +137,7 @@
   text-decoration: none;
 }
 .mk-footer-links a:hover {
-  color: #e250e5;
+  color: #e84142;
 }
 .mk-footer-bottom {
   display: flex;

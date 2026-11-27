@@ -139,7 +139,7 @@ const ShowDetails = () => {
             <div className="mk-card" style={{ padding: 0, overflow: "hidden" }}>
               <MapContainer center={coords} zoom={11} style={{ height: 260 }} scrollWheelZoom={false}>
                 <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" attribution="© OpenStreetMap" />
-                <CircleMarker center={coords} radius={14} pathOptions={{ color: "#e250e5" }}>
+                <CircleMarker center={coords} radius={14} pathOptions={{ color: "#e84142" }}>
                   <Popup>
                     {property.location}, {property.city}
                   </Popup>
