@@ -23,6 +23,9 @@ import ShowDetails from "../components/User/showDetail";
 import AddAsset from "../components/User/addAsset";
 import TokenizedAssets from "../components/User/TokenizedAssets";
 import PendingAssets from "../components/User/pendingAssets";
+import Verify from "../pages/Verify";
+import Registrar from "../pages/Registrar";
+import Certificate from "../pages/Certificate";
 
 const Routers = () => {
   const location = useLocation();
@@ -52,6 +55,9 @@ const Routers = () => {
         <Route path="/addasset" element={<AddAsset />} /> 
         <Route path="/tokenized-assets" element={<Asset />} /> 
         <Route path="/pending-assets" element={<PendingAssets />} /> 
+        <Route path="/verify" element={<Verify />} />
+        <Route path="/registrar" element={<Registrar />} />
+        <Route path="/certificate/:id" element={<Certificate />} />
         <Route path="*" element={<NotFound />} />
         
       </Routes>

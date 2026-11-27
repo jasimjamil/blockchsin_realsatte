@@ -1,149 +1,83 @@
-import React, { useState } from 'react';
-import { Container, Row, Col, Input, Button, Dropdown, DropdownToggle, DropdownMenu, DropdownItem } from 'reactstrap';
-import { motion } from 'framer-motion';
-import Nftcard from '../components/UI/Nft-card/Nftcard.jsx';
-import { NFT__DATA } from '../assets/data/data.js';
-import './styles/market.css';
-import Loader from '../components/Loader/Loader.jsx';
+// Marketplace: properties whose owners listed them for sale on-chain.
+import React, { useEffect, useMemo, useState } from "react";
+import { IS_DEPLOYED } from "../blockchain/config";
+import { getReadContract, readableError } from "../blockchain/contract";
+import { loadPropertyViews } from "../services/propertyView";
+import PropertyCard from "../components/Milkiyat/PropertyCard";
+import { ChainNotice, Loading } from "../components/Milkiyat/Notices";
+import "../components/Milkiyat/milkiyat.css";
 
 const Market = () => {
-  const [search, setSearch] = useState('');
-  const [minPrice, setMinPrice] = useState('');
-  const [maxPrice, setMaxPrice] = useState('');
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [sortOption, setSortOption] = useState('Trending');
-  const [isLoading, setIsLoading] = useState(true);
+  const [items, setItems] = useState(null);
+  const [error, setError] = useState("");
+  const [search, setSearch] = useState("");
+  const [showAll, setShowAll] = useState(false);
 
-  const handleSearch = (e) => {
-    setSearch(e.target.value);
-  };
+  useEffect(() => {
+    if (!IS_DEPLOYED) return setItems([]);
+    setItems(null);
+    (async () => {
+      try {
+        const c = getReadContract();
+        let ids;
+        if (showAll) {
+          const total = Number(await c.totalProperties());
+          ids = Array.from({ length: total }, (_, i) => i + 1);
+        } else {
+          ids = (await c.listedProperties()).map(Number);
+        }
+        setItems((await loadPropertyViews(ids)).reverse());
+      } catch (err) {
+        setError(readableError(err));
+        setItems([]);
+      }
+    })();
+  }, [showAll]);
 
-  const handleMinPrice = (e) => {
-    setMinPrice(e.target.value);
-  };
-
-  const handleMaxPrice = (e) => {
-    setMaxPrice(e.target.value);
-  };
-
-  const toggleDropdown = () => {
-    setDropdownOpen(!dropdownOpen);
-  };
-
-  const handleSortOption = (option) => {
-    setSortOption(option);
-  };
-
-  const filteredNfts = NFT__DATA.filter((nft) => {
-    const titleMatch = nft.title.toLowerCase().includes(search.toLowerCase());
-    const priceMatch = nft.currentBid >= (minPrice || 0) && nft.currentBid <= (maxPrice || Infinity);
-    return titleMatch && priceMatch;
-  });
-
-  const sortedNfts = filteredNfts.sort((a, b) => {
-    if (sortOption === 'Most Liked') {
-      return b.likes - a.likes;
-    } else if (sortOption === 'Trending') {
-      return b.trendingScore - a.trendingScore;
-    } else if (sortOption === 'Hot') {
-      return b.hotnessScore - a.hotnessScore;
-    }
-    return 0;
-  });
-
-  // Simulating loading delay
-  setTimeout(() => {
-    setIsLoading(false);
-  }, 2000);
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    if (!q || !items) return items;
+    return items.filter((p) =>
+      [p.title, p.city, p.location, p.plotId].some((v) => String(v).toLowerCase().includes(q))
+    );
+  }, [items, search]);
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
-    >
-      {isLoading ? (
-        <Loader />
+    <div className="mk-page">
+      <h1 className="mk-page-title">Marketplace</h1>
+      <p className="mk-page-sub">
+        Every property here is verified on-chain. Pay with AVAX and the deed moves to you in the same transaction.
+      </p>
+      <ChainNotice />
+
+      <div className="mk-tabs" style={{ alignItems: "center" }}>
+        <button className={`mk-tab ${!showAll ? "active" : ""}`} onClick={() => setShowAll(false)}>
+          For sale
+        </button>
+        <button className={`mk-tab ${showAll ? "active" : ""}`} onClick={() => setShowAll(true)}>
+          All registered
+        </button>
+        <div className="mk-field" style={{ flex: 1, minWidth: 220 }}>
+          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search city, society or plot no." />
+        </div>
+      </div>
+
+      {error && <div className="mk-result mk-result-bad">{error}</div>}
+      {filtered === null ? (
+        <Loading />
+      ) : filtered.length === 0 ? (
+        <div className="mk-card mk-empty">
+          <i className="ri-store-2-line mk-empty-icon" />
+          <p className="mk-muted">{showAll ? "No properties registered yet." : "No properties listed for sale right now."}</p>
+        </div>
       ) : (
-        <Container className="mt-5">
-          <Row>
-            <Col lg="12" className="d-flex align-items-center justify-content-between mb-4" style={{ marginTop: '5%' }}>
-              <motion.div 
-                className="search"
-                initial={{ x: -50, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                transition={{ duration: 0.5 }}
-              >
-                <Input
-                  type="text"
-                  placeholder="Search NFTs..."
-                  value={search}
-                  onChange={handleSearch}
-                  className="search-input"
-                />
-                <Button color="primary" className="search-btn">
-                  <i className="ri-search-line"></i>
-                </Button>
-              </motion.div>
-              <motion.div 
-                className="filter d-flex align-items-center gap-4"
-                initial={{ x: 50, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                transition={{ duration: 0.5 }}
-              >
-                <div className="price-range d-flex align-items-center gap-2">
-                  <Input
-                    type="number"
-                    placeholder="Min"
-                    value={minPrice}
-                    onChange={handleMinPrice}
-                    className="price-input"
-                  />
-                  <Input
-                    type="number"
-                    placeholder="Max"
-                    value={maxPrice}
-                    onChange={handleMaxPrice}
-                    className="price-input"
-                  />
-                </div>
-                <Dropdown isOpen={dropdownOpen} toggle={toggleDropdown}>
-                  <DropdownToggle caret className="sort-dropdown">
-                    {sortOption}
-                  </DropdownToggle>
-                  <DropdownMenu>
-                    <DropdownItem onClick={() => handleSortOption('Most Liked')}>
-                      Most Liked
-                    </DropdownItem>
-                    <DropdownItem onClick={() => handleSortOption('Trending')}>
-                      Trending
-                    </DropdownItem>
-                    <DropdownItem onClick={() => handleSortOption('Hot')}>
-                      Hot
-                    </DropdownItem>
-                  </DropdownMenu>
-                </Dropdown>
-              </motion.div>
-            </Col>
-          </Row>
-          <Row>
-            {sortedNfts.map((item) => (
-              <Col key={item.id} lg="3" md="4" sm="6" className="mb-4">
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.5 }}
-                  whileHover={{ scale: 1.05 }}
-                >
-                  <Nftcard item={item} />
-                </motion.div>
-              </Col>
-            ))}
-          </Row>
-        </Container>
+        <div className="mk-grid">
+          {filtered.map((p) => (
+            <PropertyCard key={p.tokenId} property={p} />
+          ))}
+        </div>
       )}
-    </motion.div>
+    </div>
   );
 };
 

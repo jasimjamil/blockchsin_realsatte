@@ -1,96 +1,94 @@
-import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
-import { assets } from "../../assets/data/assetsData";
-import "./asset.css";
-
-const AssetCard = ({ asset }) => {
-  const navigate = useNavigate();
-
-  const handleViewDetails = () => {
-    navigate(`/asset/${asset.id}`);
-  };
-
-  return (
-    <motion.div 
-      className="single__asset__card"
-      initial={{ opacity: 0, y: 50 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-    >
-      <div className="asset__img">
-        <motion.img src={asset.image} alt={asset.name} whileHover={{ scale: 1.05 }} />
-      </div>
-      <div className="asset__content">
-        <h5 className="asset__title">
-          <Link to={`/asset/${asset.id}`}>{asset.name}</Link>
-        </h5>
-        <div className="asset__info-wrapper">
-          <div className="asset__info">
-            <h6>Location</h6>
-            <p>{asset.location}</p>
-          </div>
-          <div className="asset__info">
-            <h6>Price</h6>
-            <p>${asset.price.toLocaleString()}</p>
-          </div>
-        </div>
-        <div className="asset__footer">
-          <motion.button
-            className="details__btn"
-            whileHover={{ scale: 1.05 }}
-            transition={{ duration: 0.3 }}
-            onClick={handleViewDetails}
-          >
-            View Details
-          </motion.button>
-          <span className={`verification ${asset.verified ? 'verified' : 'unverified'}`}>
-            {asset.verified ? 'Verified' : 'Unverified'}
-          </span>
-        </div>
-      </div>
-    </motion.div>
-  );
-};
+// My Properties: deeds owned by the connected wallet (from the blockchain)
+// plus this wallet's applications that are still waiting for the registrar.
+import React, { useCallback, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { useWallet } from "../../context/WalletContext";
+import { IS_DEPLOYED } from "../../blockchain/config";
+import { getReadContract, readableError } from "../../blockchain/contract";
+import { loadPropertyViews } from "../../services/propertyView";
+import { listApplications } from "../../services/store";
+import PropertyCard from "../Milkiyat/PropertyCard";
+import { ChainNotice, ConnectPrompt, Loading } from "../Milkiyat/Notices";
+import "../Milkiyat/milkiyat.css";
 
 const Assets = () => {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [filteredAssets, setFilteredAssets] = useState(assets);
+  const wallet = useWallet();
+  const [owned, setOwned] = useState(null);
+  const [apps, setApps] = useState([]);
+  const [error, setError] = useState("");
 
-  const handleSearch = (event) => {
-    const term = event.target.value.toLowerCase();
-    setSearchTerm(term);
-    const filtered = assets.filter(
-      (asset) =>
-        asset.name.toLowerCase().includes(term) ||
-        asset.location.toLowerCase().includes(term) ||
-        asset.owner.toLowerCase().includes(term)
-    );
-    setFilteredAssets(filtered);
-  };
+  const load = useCallback(async () => {
+    if (!wallet.account) return;
+    setOwned(null);
+    setError("");
+    try {
+      const allApps = await listApplications().catch(() => []);
+      setApps(
+        allApps.filter(
+          (a) => a.ownerWallet?.toLowerCase() === wallet.account.toLowerCase() && a.status !== "approved"
+        )
+      );
+      if (!IS_DEPLOYED) return setOwned([]);
+      const ids = await getReadContract().propertiesOf(wallet.account);
+      setOwned(await loadPropertyViews(ids.map(Number)));
+    } catch (err) {
+      setError(readableError(err));
+      setOwned([]);
+    }
+  }, [wallet.account]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
 
   return (
-    <div className="assets__container">
-      <div className="search__container">
-        <div className="search__wrapper">
-          <input
-            type="text"
-            placeholder="Search assets..."
-            value={searchTerm}
-            onChange={handleSearch}
-            className="search__input"
-          />
-          <button className="sort__btn">Sort</button>
-        </div>
-      </div>
-      <div className="assets__grid">
-        {filteredAssets.map((asset) => (
-          <AssetCard key={asset.id} asset={asset} />
-        ))}
-      </div>
+    <div className="mk-page">
+      <h1 className="mk-page-title">My Properties</h1>
+      <p className="mk-page-sub">Title deeds owned by your wallet, read live from the Avalanche blockchain.</p>
+      <ChainNotice />
+
+      {!wallet.account ? (
+        <ConnectPrompt text="Connect your wallet to see your properties." />
+      ) : (
+        <>
+          {apps.length > 0 && (
+            <div className="mk-card" style={{ marginBottom: 26 }}>
+              <h5>Applications</h5>
+              {apps.map((a) => (
+                <div key={a.id} style={{ display: "flex", justifyContent: "space-between", padding: "8px 0", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
+                  <span>
+                    {a.plotId}, {a.city} <span className="mk-muted">· {a.location}</span>
+                  </span>
+                  <span className={`mk-badge mk-badge-${a.status}`}>
+                    {a.status === "pending" ? "Waiting for registrar" : a.status}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {error && <div className="mk-result mk-result-bad">{error}</div>}
+          {owned === null ? (
+            <Loading />
+          ) : owned.length === 0 ? (
+            <div className="mk-card mk-empty">
+              <i className="ri-home-4-line mk-empty-icon" />
+              <p className="mk-muted">This wallet doesn't own any registered property yet.</p>
+              <Link className="mk-btn mk-btn-primary" to="/addasset">
+                Register a property
+              </Link>
+            </div>
+          ) : (
+            <div className="mk-grid">
+              {owned.map((p) => (
+                <PropertyCard key={p.tokenId} property={p} />
+              ))}
+            </div>
+          )}
+        </>
+      )}
     </div>
   );
 };
 
 export default Assets;
-

@@ -62,15 +62,16 @@ const HeroSection = () => {
                 initial="hidden"
                 animate="visible"
               >
-                Explore Unique Digital Real Estate
-                <span>Buy and Sell Extraordinary</span> Property NFTs
+                Your Property, On-Chain
+                <span>Tamper-Proof Ownership</span> for Pakistan
               </motion.h2>
               <motion.p
                 variants={textAnimation}
                 initial="hidden"
                 animate="visible"
               >
-                Discover a new era of property investment with NFTs that transform real estate into globally accessible digital assets. Experience seamless, secure transactions and unlock a world of innovative investment opportunities.              </motion.p>
+                Fake registries, double-sold plots and file scams end here. Milkiyat records every title deed on the Avalanche blockchain: once registered, nobody can change, delete or forge it. Verify any plot in seconds and buy with built-in escrow.
+              </motion.p>
               <motion.div
                 className="hero__btns d-flex align-items-center gap-4"
                 variants={buttonAnimation}
@@ -78,12 +79,12 @@ const HeroSection = () => {
                 animate="visible"
               >
                 <button className="explore__btns d-flex align-items-center gap-2">
-                  <i className="ri-rocket-line"></i>
-                  <Link to="/market">Explore</Link>
+                  <i className="ri-shield-check-line"></i>
+                  <Link to="/verify">Verify a Plot</Link>
                 </button>
                 <button className="create__btns d-flex align-items-center gap-2">
-                  <i className="ri-ball-pen-line"></i>
-                  <Link to="/create">Create</Link>
+                  <i className="ri-home-4-line"></i>
+                  <Link to="/addasset">Register Property</Link>
                 </button>
               </motion.div>
             </motion.div>

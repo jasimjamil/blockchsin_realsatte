@@ -1,216 +1,231 @@
-// ShowDetails.jsx
-import React, { useState } from 'react';
-import { useParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
-import 'leaflet/dist/leaflet.css';
-import { FaHome, FaBed, FaBath, FaRulerCombined, FaCalendarAlt } from 'react-icons/fa';
-import { assets } from '../../assets/data/assetsData';
-import './showDetails.css';
-import ShowOffers from './ShowOffers';
+// Property page: on-chain record, chain of title, and sale actions (escrow).
+import React, { useCallback, useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { motion } from "framer-motion";
+import { MapContainer, TileLayer, CircleMarker, Popup } from "react-leaflet";
+import "leaflet/dist/leaflet.css";
+import { parseEther } from "ethers";
+import { toast } from "react-toastify";
+import { useWallet } from "../../context/WalletContext";
+import { CITY_COORDS, CONTRACT_ADDRESS, explorerAddress, explorerTx } from "../../blockchain/config";
+import { fetchHistory, formatAvax, formatDate, getWriteContract, readableError } from "../../blockchain/contract";
+import { loadPropertyView } from "../../services/propertyView";
+import OwnershipHistory from "../Milkiyat/OwnershipHistory";
+import { ChainNotice, Loading } from "../Milkiyat/Notices";
+import "../Milkiyat/milkiyat.css";
 
 const ShowDetails = () => {
   const { id } = useParams();
-  const asset = assets.find(a => a.id === parseInt(id));
-  const [activeTab, setActiveTab] = useState('details');
-  const [showOffers, setShowOffers] = useState(false);
+  const wallet = useWallet();
+  const [data, setData] = useState(null);
+  const [error, setError] = useState("");
+  const [price, setPrice] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [lastTx, setLastTx] = useState("");
 
+  const load = useCallback(async () => {
+    try {
+      const [property, history] = await Promise.all([loadPropertyView(id), fetchHistory(id)]);
+      setData({ property, history });
+    } catch (err) {
+      setError(readableError(err));
+    }
+  }, [id]);
 
-  if (!asset) {
-    return <div className="not-found">Asset not found</div>;
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  const send = async (label, makeTx) => {
+    setBusy(true);
+    try {
+      const contract = getWriteContract(await wallet.getSigner());
+      const tx = await makeTx(contract);
+      toast.info("Transaction sent. Waiting for confirmation…");
+      const receipt = await tx.wait();
+      setLastTx(receipt.hash);
+      toast.success(label);
+      await load();
+    } catch (err) {
+      toast.error(readableError(err));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if (error) {
+    return (
+      <div className="mk-page">
+        <ChainNotice />
+        <div className="mk-result mk-result-bad">Property #{id}: {error}</div>
+      </div>
+    );
+  }
+  if (!data) {
+    return (
+      <div className="mk-page">
+        <Loading />
+      </div>
+    );
   }
 
+  const { property, history } = data;
+  const isOwner = wallet.account && wallet.account.toLowerCase() === property.owner.toLowerCase();
+  const coords = CITY_COORDS[property.city] || CITY_COORDS.Lahore;
+
   return (
-    <motion.div
-      className="show-details"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.8 }}
-    >
-      <motion.h1
-        className="asset-title"
-        initial={{ y: -50, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.2 }}
-      >
-        {asset.name}
-      </motion.h1>
+    <div className="mk-page">
+      <ChainNotice />
+      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+        <h1 className="mk-page-title">{property.title}</h1>
+        <p className="mk-page-sub">
+          <i className="ri-map-pin-line" /> {property.location}, {property.city} · Deed #{property.tokenId}{" "}
+          <span className="mk-badge mk-badge-verified">
+            <i className="ri-shield-check-line" /> Recorded on Avalanche
+          </span>
+        </p>
 
-      <div className="asset-content">
-        <motion.div
-          className="asset-image-container"
-          initial={{ x: -100, opacity: 0 }}
-          animate={{ x: 0, opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-        >
-          <img src={asset.image} alt={asset.name} className="asset-image" />
-          <div className="image-overlay">
-            <button className="view-gallery-btn">View Gallery</button>
-          </div>
-        </motion.div>
-
-        <motion.div
-          className="asset-info"
-          initial={{ x: 100, opacity: 0 }}
-          animate={{ x: 0, opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-        >
-          <div className="price-tag">${asset.price.toLocaleString()}</div>
-          <div className="info-grid">
-            <div className="info-item">
-              <FaHome className="info-icon" />
-              <span>{asset.location}</span>
+        <div className="mk-two-col">
+          <div>
+            <img
+              src={property.image}
+              alt={property.title}
+              style={{ width: "100%", height: 340, objectFit: "cover", borderRadius: 16, marginBottom: 22 }}
+            />
+            <div className="mk-card" style={{ marginBottom: 22 }}>
+              <h4>Property record</h4>
+              <dl className="mk-kv" style={{ marginTop: 14 }}>
+                <dt>Plot no.</dt>
+                <dd>
+                  <strong>{property.plotId}</strong>
+                </dd>
+                <dt>Area</dt>
+                <dd>{property.areaSqft.toLocaleString()} sq ft</dd>
+                {property.propertyType && (
+                  <>
+                    <dt>Type</dt>
+                    <dd>{property.propertyType}</dd>
+                  </>
+                )}
+                {property.description && (
+                  <>
+                    <dt>Description</dt>
+                    <dd>{property.description}</dd>
+                  </>
+                )}
+                <dt>Owner wallet</dt>
+                <dd className="mk-mono">
+                  {property.owner} {isOwner && <span className="mk-badge mk-badge-approved">You</span>}
+                </dd>
+                <dt>Registered</dt>
+                <dd>{formatDate(property.registeredAt)}</dd>
+                <dt>Deed hash</dt>
+                <dd className="mk-mono">{property.docHash}</dd>
+                <dt>Smart contract</dt>
+                <dd className="mk-mono">
+                  {explorerAddress(CONTRACT_ADDRESS) ? (
+                    <a href={explorerAddress(CONTRACT_ADDRESS)} target="_blank" rel="noreferrer">
+                      {CONTRACT_ADDRESS}
+                    </a>
+                  ) : (
+                    CONTRACT_ADDRESS
+                  )}
+                </dd>
+              </dl>
             </div>
-            <div className="info-item">
-              <FaBed className="info-icon" />
-              <span>{asset.bedrooms} Bedrooms</span>
-            </div>
-            <div className="info-item">
-              <FaBath className="info-icon" />
-              <span>{asset.bathrooms} Bathrooms</span>
-            </div>
-            <div className="info-item">
-              <FaRulerCombined className="info-icon" />
-              <span>{asset.area} sq ft</span>
-            </div>
-            <div className="info-item">
-              <FaCalendarAlt className="info-icon" />
-              <span>Built in {asset.yearBuilt}</span>
-            </div>
-          </div>
-          <div className="amenities">
-            <h3>Amenities</h3>
-            <ul>
-              {asset.amenities.map((amenity, index) => (
-                <li key={index}>{amenity}</li>
-              ))}
-            </ul>
-          </div>
-          <button className="cta-button" onClick={() => setShowOffers(true)}>See All Offers</button>
-        </motion.div>
-      </div>
-
-      <div className="asset-tabs">
-        <button
-          className={`tab-button ${activeTab === 'details' ? 'active' : ''}`}
-          onClick={() => setActiveTab('details')}
-        >
-          Details
-        </button>
-        <button
-          className={`tab-button ${activeTab === 'location' ? 'active' : ''}`}
-          onClick={() => setActiveTab('location')}
-        >
-          Location
-        </button>
-        <button
-          className={`tab-button ${activeTab === 'history' ? 'active' : ''}`}
-          onClick={() => setActiveTab('history')}
-        >
-          History
-        </button>
-        <button
-          className={`tab-button ${activeTab === 'nft' ? 'active' : ''}`}
-          onClick={() => setActiveTab('nft')}
-        >
-          NFT Details
-        </button>
-      </div>
-
-      <motion.div
-        className="tab-content"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        key={activeTab}
-      >
-        {activeTab === 'details' && (
-          <div className="details-tab">
-            <h2>Property Details</h2>
-            <p>{asset.description}</p>
-            <div className="property-features">
-              <h3>Features</h3>
-              <ul className="features-list">
-                <li>Central Air Conditioning</li>
-                <li>Hardwood Floors</li>
-                <li>Fireplace</li>
-                <li>Attached Garage</li>
-                {/* Add more features as needed */}
-              </ul>
+            <div className="mk-card" style={{ padding: 0, overflow: "hidden" }}>
+              <MapContainer center={coords} zoom={11} style={{ height: 260 }} scrollWheelZoom={false}>
+                <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" attribution="© OpenStreetMap" />
+                <CircleMarker center={coords} radius={14} pathOptions={{ color: "#e250e5" }}>
+                  <Popup>
+                    {property.location}, {property.city}
+                  </Popup>
+                </CircleMarker>
+              </MapContainer>
             </div>
           </div>
-        )}
 
-        {activeTab === 'location' && (
-          <div className="location-tab">
-            <h2>Location</h2>
-            <MapContainer center={[asset.coordinates.lat, asset.coordinates.lng]} zoom={13} style={{ height: '400px', width: '100%' }}>
-              <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
-              <Marker position={[asset.coordinates.lat, asset.coordinates.lng]}>
-                <Popup>{asset.name}</Popup>
-              </Marker>
-            </MapContainer>
-            <div className="nearby-places">
-              <h3>Nearby Places</h3>
-              <ul className="places-list">
-                <li>Schools: 2 miles</li>
-                <li>Shopping Center: 1.5 miles</li>
-                <li>Park: 0.5 miles</li>
-                {/* Add more nearby places */}
-              </ul>
-            </div>
-          </div>
-        )}
+          <div>
+            <div className="mk-card" style={{ marginBottom: 22 }}>
+              <span className="mk-label">{property.forSale ? "Sale price" : "Status"}</span>
+              <h2 style={{ margin: "4px 0 16px" }}>
+                {property.forSale ? `${formatAvax(property.priceWei)} AVAX` : "Not for sale"}
+              </h2>
 
-        {activeTab === 'history' && (
-          <div className="history-tab">
-            <h2>Property History</h2>
-            <ul className="history-list">
-              {asset.history.map((event, index) => (
-                <motion.li
-                  key={index}
-                  initial={{ x: 50, opacity: 0 }}
-                  animate={{ x: 0, opacity: 1 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
+              {isOwner && !property.forSale && (
+                <div className="mk-field">
+                  <label>List for sale (price in AVAX)</label>
+                  <div style={{ display: "flex", gap: 10 }}>
+                    <input type="number" min="0" step="0.01" value={price} onChange={(e) => setPrice(e.target.value)} placeholder="0.5" />
+                    <button
+                      className="mk-btn mk-btn-primary"
+                      disabled={busy || !(Number(price) > 0)}
+                      onClick={() => send("Listed for sale", (c) => c.listForSale(property.tokenId, parseEther(price)))}
+                    >
+                      List
+                    </button>
+                  </div>
+                </div>
+              )}
+              {isOwner && property.forSale && (
+                <button
+                  className="mk-btn mk-btn-ghost mk-btn-block"
+                  disabled={busy}
+                  onClick={() => send("Listing cancelled", (c) => c.cancelListing(property.tokenId))}
                 >
-                  <span className="event-date">{event.date}</span>
-                  <span className="event-description">{event.event}</span>
-                  {event.price && <span className="event-price">${event.price.toLocaleString()}</span>}
-                </motion.li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        {activeTab === 'nft' && (
-          <div className="nft-tab">
-            <h2>NFT Details</h2>
-            <div className="nft-info">
-              <p><strong>Token ID:</strong> {asset.tokenId}</p>
-              <p><strong>Blockchain:</strong> Ethereum</p>
-              <p><strong>Smart Contract Address:</strong> 0x1234...5678</p>
-              <p><strong>Minted Date:</strong> {asset.mintedDate}</p>
+                  Cancel listing
+                </button>
+              )}
+              {!isOwner && property.forSale && (
+                wallet.account ? (
+                  <button
+                    className="mk-btn mk-btn-success mk-btn-block"
+                    disabled={busy}
+                    onClick={() =>
+                      send("Purchase complete. You are now the owner!", (c) =>
+                        c.buy(property.tokenId, { value: property.priceWei })
+                      )
+                    }
+                  >
+                    <i className="ri-shopping-bag-3-line" /> {busy ? "Processing…" : `Buy for ${formatAvax(property.priceWei)} AVAX`}
+                  </button>
+                ) : (
+                  <button className="mk-btn mk-btn-primary mk-btn-block" onClick={wallet.connect}>
+                    Connect wallet to buy
+                  </button>
+                )
+              )}
+              {!isOwner && !property.forSale && (
+                <p className="mk-muted">The owner has not listed this property for sale.</p>
+              )}
+              <p className="mk-hint" style={{ marginTop: 12 }}>
+                <i className="ri-lock-2-line" /> Escrow by smart contract: payment and ownership transfer happen in one
+                transaction. Nobody can take the money without handing over the deed.
+              </p>
+              {explorerTx(lastTx) && (
+                <a href={explorerTx(lastTx)} target="_blank" rel="noreferrer">
+                  View last transaction on the explorer
+                </a>
+              )}
             </div>
-            <div className="nft-benefits">
-              <h3>Benefits of NFT Ownership</h3>
-              <ul className="benefits-list">
-                <li>Proof of Ownership</li>
-                <li>Easy Transfer of Property Rights</li>
-                <li>Fractional Ownership Possibilities</li>
-                <li>Transparent Transaction History</li>
-              </ul>
-            </div>
-            <button className="view-nft-button">View on OpenSea</button>
-          </div>
-        )}
-        <ShowOffers
-          isOpen={showOffers}
-          onClose={() => setShowOffers(false)}
-          offers={asset.offers} 
-        />
 
+            <div className="mk-card" style={{ marginBottom: 22 }}>
+              <h4>Chain of title</h4>
+              <OwnershipHistory history={history} />
+            </div>
+
+            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+              <Link className="mk-btn mk-btn-primary" to={`/certificate/${property.tokenId}`}>
+                <i className="ri-award-line" /> Ownership certificate
+              </Link>
+              <Link className="mk-btn mk-btn-ghost" to={`/verify?id=${property.tokenId}`}>
+                <i className="ri-shield-check-line" /> Verify / check a document
+              </Link>
+            </div>
+          </div>
+        </div>
       </motion.div>
-    </motion.div>
+    </div>
   );
 };
 

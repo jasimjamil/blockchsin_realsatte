@@ -5,24 +5,28 @@ import { Container, Row, Col } from "reactstrap";
 
 const STEP__DATA = [
   {
-    title: "Create and sell your NFTs",
-    desc: "Hello, this is an NFT website where you can create and sell your digital art.",
-    icon: "ri-wallet-line",
+    title: "1. Apply",
+    desc: "The owner connects Core Wallet and submits plot details with the registry document.",
+    icon: "ri-file-upload-line",
+    url: "/addasset",
   },
   {
-    title: "Create your collection",
-    desc: "Create the best NFTs in the world and make them more attractive to earn more.",
-    icon: "ri-layout-masonry-line",
+    title: "2. Registrar approves",
+    desc: "The land authority verifies the papers and records the deed on Avalanche as an NFT.",
+    icon: "ri-government-line",
+    url: "/registrar",
   },
   {
-    title: "Add your NFTs",
-    desc: "Add your NFTs and then sell them at the best price.",
-    icon: "ri-folder-add-line",
+    title: "3. Anyone verifies",
+    desc: "Buyers check the real owner, full history and whether a document is original.",
+    icon: "ri-shield-check-line",
+    url: "/verify",
   },
   {
-    title: "List them for sale",
-    desc: "List all your NFTs, and people can easily buy your artwork.",
-    icon: "ri-list-check",
+    title: "4. Sell with escrow",
+    desc: "Payment and ownership move together in one transaction. No double selling.",
+    icon: "ri-exchange-line",
+    url: "/market",
   },
 ];
 
@@ -32,7 +36,7 @@ const StepSection = () => {
       <Container>
         <Row>
           <Col lg="12" className="mb-4">
-            <h3 className="step__title">Create and sell your NFTs</h3>
+            <h3 className="step__title">How Milkiyat works</h3>
           </Col>
 
           {STEP__DATA.map((item, index) => (
@@ -43,7 +47,7 @@ const StepSection = () => {
                 </span>
                 <div className="step__item__content">
                   <h5>
-                    <Link to="/wallet">{item.title}</Link>
+                    <Link to={item.url}>{item.title}</Link>
                   </h5>
                   <p className="mb-0">{item.desc}</p>
                 </div>

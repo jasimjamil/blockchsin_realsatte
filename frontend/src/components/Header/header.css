@@ -54,6 +54,21 @@
   column-gap: 2.7rem;
 }
 
+/* keep labels on one line (the Registrar link adds an extra item) */
+.nav__link,
+.nav__right .btn {
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) and (max-width: 1400px) {
+  .nav__list {
+    column-gap: 1.6rem;
+  }
+  .nav__right .btn {
+    padding: 6px 16px;
+  }
+}
+
 .nav__item a {
   text-decoration: none;
   color: #fff;

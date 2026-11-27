@@ -4,22 +4,10 @@ import { Link } from "react-router-dom";
 import "./footer.css";
 
 const MY__ACCOUNT = [
-  {
-    display: "Author Profile",
-    url: "/seller-profile",
-  },
-  {
-    display: "Create Item",
-    url: "/create",
-  },
-  {
-    display: "Collection",
-    url: "/market",
-  },
-  {
-    display: "Edit Profile",
-    url: "/edit-profile",
-  },
+  { display: "Register Property", url: "/addasset" },
+  { display: "My Properties", url: "/assets" },
+  { display: "Verify a Plot", url: "/verify" },
+  { display: "Marketplace", url: "/market" },
 ];
 
 const RESOURCES = [
@@ -68,12 +56,12 @@ const Footer = () => {
             <div className="logo">
               <h2 className="d-flex gap-2 align-items-center justify-content-center">
                 <span className="logo-icon">
-                  <i className="ri-fire-fill"></i>
+                  <i className="ri-shield-check-fill"></i>
                 </span>
-                NFTs
+                Milkiyat
               </h2>
             </div>
-            <p className="description text-center">Tokenization</p>
+            <p className="description text-center">Tamper-proof property registry on Avalanche</p>
           </Col>
           <Col xs="6" className="mb-4">
             <h5 className="footer-heading">My Accounts</h5>
@@ -133,7 +121,7 @@ const Footer = () => {
         <Row>
           <Col xs="12" className="mt-4 text-center">
             <p className="copyright">
-              &copy; {new Date().getFullYear()} Developed by TB Company
+              &copy; {new Date().getFullYear()} Milkiyat · Built on Avalanche
             </p>
           </Col>
         </Row>

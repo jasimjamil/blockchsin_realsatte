@@ -1,22 +1,22 @@
 import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
+import { getFirestore } from "firebase/firestore";
+import { getStorage } from "firebase/storage";
 
-import {getStorage} from 'firebase/storage';
-
-
+// Firebase config comes from frontend/.env (see .env.example).
+// If it isn't set, the app stores applications in the browser (localStorage)
+// so the demo still works on one laptop.
 const firebaseConfig = {
-  apiKey: "AIzaSyC-M77zSuzDyNd_vhNTqN0RS5rGDXVattw",
-  authDomain: "nftswebsite.firebaseapp.com",
-  projectId: "nftswebsite",
-  storageBucket: "nftswebsite.appspot.com",
-  messagingSenderId: "1000203415621",
-  appId: "1:1000203415621:web:3c870b3c4a26b0d871b32c",
-  measurementId: "G-HWH0S5JDZY"
+  apiKey: process.env.REACT_APP_FIREBASE_API_KEY,
+  authDomain: process.env.REACT_APP_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.REACT_APP_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.REACT_APP_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.REACT_APP_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.REACT_APP_FIREBASE_APP_ID,
 };
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+export const FIREBASE_ENABLED = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
 
+const app = FIREBASE_ENABLED ? initializeApp(firebaseConfig) : null;
 
- export const storage=getStorage(app);
+export const db = app ? getFirestore(app) : null;
+export const storage = app ? getStorage(app) : null;
