@@ -7,7 +7,8 @@
     "test": "hardhat test",
     "node": "hardhat node",
     "deploy:local": "hardhat run scripts/deploy.js --network localhost",
-    "flatten": "hardhat flatten contracts/MilkiyatRegistry.sol > remix/MilkiyatRegistry.flat.sol"
+    "flatten": "hardhat flatten contracts/MilkiyatRegistry.sol > remix/MilkiyatRegistry.flat.sol",
+    "deploy:fuji": "hardhat run scripts/deploy.js --network fuji"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox": "^5.0.0",

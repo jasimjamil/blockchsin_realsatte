@@ -6,7 +6,9 @@ Ye guide step by step batati hai ke smart contract **Avalanche Fuji** pe kaise d
 
 ---
 
-## Step 1: Core Wallet set up karo (10 min)
+## Step 1: Wallet set up karo (Core ya MetaMask, 10 min)
+
+> MetaMask use kar rahe ho to Step 1 skip karo, aur Step 3 ka **Option B** follow karo.
 
 1. Chrome mein **Core Wallet** extension install karo: https://core.app/
 2. Naya wallet banao (sirf hackathon ke liye, asli paise wala wallet mat use karna)
@@ -24,7 +26,73 @@ Ye guide step by step batati hai ke smart contract **Avalanche Fuji** pe kaise d
 
 > Faucet kabhi login ya coupon code maangta hai. Organizers se coupon pooch lo, ya Core Wallet ke andar ka "Faucet" use karo. Registrar se doosre accounts mein AVAX "Send" bhi kar sakte ho.
 
-## Step 3: Smart contract deploy karo (Remix) ⭐ Zaroori shart
+## Step 3: Smart contract deploy karo ⭐ Zaroori shart
+
+Do tareeqe hain. **Option B (terminal) sab se aasan hai**, kyun ke address khud website mein likh diya jata hai.
+
+### Option B: Terminal se deploy (MetaMask key) ✅ Recommended
+
+**1. MetaMask mein naya account banao** (sirf hackathon ke liye, asli paise wala nahi)
+- MetaMask → account naam → **Add account** → naam: `Registrar (Fuji)`
+
+**2. Fuji network add karo** (MetaMask → ☰ → Networks → **Add a custom network**)
+
+| Field | Value |
+|---|---|
+| Network name | `Avalanche Fuji` |
+| RPC URL | `https://api.avax-test.network/ext/bc/C/rpc` |
+| Chain ID | `43113` |
+| Currency symbol | `AVAX` |
+| Block explorer | `https://subnets-test.avax.network/c-chain` |
+
+**3. Faucet se AVAX lo** (Step 2 wala link), is account ke address pe
+
+**4. Private key copy karo**
+- MetaMask → account ke saath **⋮** → **Account details** → **Show private key** → password → copy
+
+**5. Key Hardhat mein save karo** (sirf aapke laptop pe save hoti hai, project ya GitHub mein nahi jati)
+```bash
+cd contracts
+npx hardhat vars set FUJI_PRIVATE_KEY
+```
+Key paste karo aur Enter dabao (screen pe nazar nahi aayegi, ye normal hai).
+
+**6. Deploy karo 🚀**
+```bash
+npm run deploy:fuji
+```
+✅ Aisa aayega:
+```
+Deployer (Registrar): 0x...
+Balance: 2.0 AVAX
+MilkiyatRegistry deployed to 0xABC... on fuji (chain 43113)
+View on the explorer: https://subnets-test.avax.network/c-chain/address/0xABC...
+```
+Address **khud** `frontend/src/blockchain/addresses.json` mein likh diya jata hai ✅
+
+**7. Website ko Fuji pe chalao**
+- `frontend/.env.local` **delete** karo (warna website local blockchain dhoondti rahegi)
+- `npm start` band kar ke dobara chalao
+- MetaMask mein **Registrar (Fuji)** account select karo, kyun ke jis ne deploy kiya wahi **Registrar** hai
+
+**8. Push karo** (ya address mujhe bhej do):
+```bash
+git add frontend/src/blockchain/addresses.json
+git commit -m "Add Fuji contract address"
+git push
+```
+
+> ⚠️ Private key **kabhi kisi ko mat bhejna** aur kahin commit mat karna. Key hatani ho to: `npx hardhat vars delete FUJI_PRIVATE_KEY`
+>
+> Owner aur Buyer ke liye MetaMask mein 2 aur naye accounts banao, aur Registrar se unhe thora AVAX **Send** kar do.
+
+| Error | Hal |
+|---|---|
+| `No deployer account for network "fuji"` | Step 5 nahi hua: `npx hardhat vars set FUJI_PRIVATE_KEY` |
+| `This wallet has no AVAX` | Faucet se AVAX lo (Step 3) |
+| `HHE22: non-local installation` | `contracts` mein pehle `npm install` |
+
+### Option A: Remix se deploy (browser)
 
 1. Contract ki file kholo: [`contracts/remix/MilkiyatRegistry.flat.sol`](contracts/remix/MilkiyatRegistry.flat.sol). GitHub pe **"Raw"** dabao aur **saara text copy** karo
 2. https://remix.ethereum.org kholo
@@ -43,7 +111,7 @@ Ye guide step by step batati hai ke smart contract **Avalanche Fuji** pe kaise d
 
 > Jo wallet deploy karta hai wahi **Registrar** banta hai.
 
-## Step 4: Address website mein daalo
+## Step 4: Address website mein daalo (sirf Option A ke liye, Option B mein ye khud ho jata hai)
 
 File [`frontend/src/blockchain/addresses.json`](frontend/src/blockchain/addresses.json) kholo aur `43113` wali line add karo:
 

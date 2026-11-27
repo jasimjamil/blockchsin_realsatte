@@ -1,5 +1,5 @@
 require("@nomicfoundation/hardhat-toolbox");
-const { subtask } = require("hardhat/config");
+const { subtask, vars } = require("hardhat/config");
 const { TASK_COMPILE_SOLIDITY_GET_SOLC_BUILD } = require("hardhat/builtin-tasks/task-names");
 
 // If the native compiler can't be downloaded (offline / blocked network),
@@ -18,9 +18,11 @@ subtask(TASK_COMPILE_SOLIDITY_GET_SOLC_BUILD, async (args, hre, runSuper) => {
   }
 });
 
-// Deploy to Fuji is done from Remix + Core Wallet (see ../DEPLOY.md),
-// so no private key is ever stored here. Hardhat is used for tests and
-// for a local blockchain during development.
+// Fuji deploy key: stored with Hardhat's configuration variables on YOUR
+// laptop (npx hardhat vars set FUJI_PRIVATE_KEY), never in this project or Git.
+// Use a new test wallet that only holds faucet AVAX. See ../DEPLOY.md.
+const FUJI_KEY = vars.has("FUJI_PRIVATE_KEY") ? vars.get("FUJI_PRIVATE_KEY").trim() : "";
+
 module.exports = {
   solidity: {
     version: "0.8.24",
@@ -32,5 +34,10 @@ module.exports = {
   networks: {
     hardhat: { chainId: 31337 },
     localhost: { url: "http://127.0.0.1:8545", chainId: 31337 },
+    fuji: {
+      url: "https://api.avax-test.network/ext/bc/C/rpc",
+      chainId: 43113,
+      accounts: FUJI_KEY ? [FUJI_KEY.startsWith("0x") ? FUJI_KEY : "0x" + FUJI_KEY] : [],
+    },
   },
 };
