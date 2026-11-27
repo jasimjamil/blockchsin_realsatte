@@ -1,0 +1,86 @@
+@import url("https://fonts.googleapis.com/css?family=Fira+Sans:400,500,600,700,800");
+
+.wallet-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(to right, #141e30, #243b55);
+  padding: 40px 20px;
+}
+
+.wallet-content {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  max-width: 600px;
+  width: 100%;
+  padding: 40px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+
+.wallet-title {
+  color: #fff;
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.wallet-description {
+  color: #fff;
+  font-size: 1rem;
+  margin-bottom: 30px;
+}
+
+.wallet-button {
+  background: #e250e5;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+
+.wallet-button:hover {
+  background: #c91dc9;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 15px rgba(201, 29, 201, 0.5);
+}
+
+@media only screen and (max-width: 768px) {
+  .wallet-title {
+    font-size: 1.6rem;
+  }
+
+  .wallet-description {
+    font-size: 0.9rem;
+  }
+
+  .wallet-button {
+    font-size: 0.9rem;
+    padding: 8px 16px;
+  }
+}
+
+@media only screen and (max-width: 576px) {
+  .wallet-content {
+    padding: 30px;
+  }
+
+  .wallet-title {
+    font-size: 1.4rem;
+  }
+
+  .wallet-description {
+    font-size: 0.8rem;
+  }
+
+  .wallet-button {
+    font-size: 0.8rem;
+    padding: 6px 12px;
+  }
+}

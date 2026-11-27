@@ -1,0 +1,118 @@
+.step__section {
+    padding: 60px 0;
+    background: linear-gradient(to right, #141e30, #243b55);
+  }
+  
+  .single__step__item {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 30px;
+    text-align: center;
+    height: 100%;
+    transition: all 0.3s ease;
+  }
+  
+  .single__step__item:hover {
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  }
+  
+  .step__title {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  
+  .step__item__content h5 a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 600;
+    transition: color 0.3s;
+  }
+  
+  .step__item__content h5 a:hover {
+    color: #e250e5;
+  }
+  
+  .single__step__item span i {
+    color: #e250e5;
+    padding: 20px;
+    font-size: 2rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    transition: background 0.3s;
+  }
+  
+  .single__step__item:hover span i {
+    background: rgba(255, 255, 255, 0.2);
+  }
+  
+  .step__item__content {
+    margin-top: 20px;
+    margin-bottom: 20px;
+  }
+  
+  .step__item__content p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+  }
+  
+  @media only screen and (max-width: 992px) {
+    .step__title {
+      font-size: 1.8rem;
+    }
+  
+    .step__item__content h5 a {
+      font-size: 1.1rem;
+    }
+  
+    .single__step__item span i {
+      font-size: 1.8rem;
+      padding: 15px;
+    }
+  
+    .step__item__content p {
+      font-size: 0.8rem;
+    }
+  }
+  
+  @media only screen and (max-width: 768px) {
+    .step__title {
+      font-size: 1.6rem;
+    }
+  
+    .step__item__content h5 a {
+      font-size: 1rem;
+    }
+  
+    .single__step__item span i {
+      font-size: 1.6rem;
+      padding: 12px;
+    }
+  
+    .step__item__content p {
+      font-size: 0.7rem;
+    }
+  }
+  
+  @media only screen and (max-width: 576px) {
+    .step__title {
+      font-size: 1.4rem;
+    }
+  
+    .step__item__content h5 a {
+      font-size: 0.9rem;
+    }
+  
+    .single__step__item span i {
+      font-size: 1.4rem;
+      padding: 10px;
+    }
+  
+    .step__item__content p {
+      font-size: 0.6rem;
+    }
+  }

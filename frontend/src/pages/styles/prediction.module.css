@@ -1,0 +1,143 @@
+.predictionContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  background: linear-gradient(to right, #141e30, #243b55);
+  color: #fff;
+  font-family: 'Arial', sans-serif;
+  overflow: hidden;
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 32px;
+  margin-top: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #23d5ab;
+  animation: title-glow 1.5s infinite alternate;
+}
+
+@keyframes title-glow {
+  to {
+    text-shadow: 0 0 20px #23d5ab;
+  }
+}
+
+.form {
+  width: 100%;
+  max-width: 400px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.formGroup {
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 18px;
+  color: #fff; /* Updated text color for better visibility */
+}
+
+.input,
+.select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 4px;
+  border: 1px solid #444;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 18px;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.input:focus,
+.select:focus {
+  outline: none;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: #23d5ab;
+}
+
+.select {
+  appearance: none;
+  background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAiIGhlaWdodD0iNiIgdmlld0JveD0iMCAwIDEwIDYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTAuMjkyOTMxIDAuMjkyOTNMMTUgNS40MjA3TDEwLjI5MjkgMC4yOTI5MzQiIGZpbGw9IiM0NDQiLz48L3N2Zz4=');
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+
+.select option {
+  background-color: #333;
+  color: #fff;
+}
+
+.button {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  padding: 14px;
+  background-color: transparent;
+  color: #23d5ab;
+  border: 2px solid #23d5ab;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.button:hover {
+  background-color: #23d5ab;
+  color: #fff;
+}
+
+.chartContainer {
+  width: 100%;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.chart {
+  width: 90%;
+  max-width: 800px;
+  margin-bottom: 20px;
+}
+
+@media screen and (max-width: 600px) {
+  .predictionContainer {
+    padding: 10px;
+  }
+
+  .formGroup,
+  .button {
+    max-width: 100%;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .label,
+  .input,
+  .select,
+  .button {
+    font-size: 16px;
+  }
+
+  .chart {
+    width: 100%; /* Ensure chart takes up full width on mobile */
+  }
+}

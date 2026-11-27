@@ -1,0 +1,336 @@
+/* profile.css */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+.profile-page {
+  min-height: 100vh;
+  padding: 40px 0;
+  font-family: 'Poppins', sans-serif;
+  /* background: linear-gradient(135deg, #1e1e2f 0%, #2a2a4a 100%); */
+  color: #fff;
+}
+
+.profile-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 30px;
+  transition: all 0.3s ease;
+}
+
+.profile-image-container {
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #5142fc;
+  box-shadow: 0 0 20px rgba(81, 66, 252, 0.3);
+  position: relative;
+}
+
+.profile-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.image-upload-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(81, 66, 252, 0.7);
+  color: white;
+  text-align: center;
+  padding: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.image-upload-label:hover {
+  background: rgba(81, 66, 252, 0.9);
+}
+
+.user-name {
+  color: #5142fc;
+  text-align: center;
+  margin-bottom: 10px;
+  font-size: 24px;
+}
+
+.user-occupation {
+  color: #a0a0a0;
+  text-align: center;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.profile-details {
+  padding: 20px;
+}
+
+.profile-field {
+  margin-bottom: 20px;
+}
+
+.profile-field label {
+  display: flex;
+  align-items: center;
+  color: #5142fc;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.profile-field label svg {
+  margin-right: 10px;
+}
+
+.field-value {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px;
+  border-radius: 8px;
+  margin: 0;
+}
+
+.form-input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: white;
+  padding: 10px 15px;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #5142fc;
+  box-shadow: 0 0 0 2px rgba(81, 66, 252, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.form-input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.btn {
+  border: none;
+  border-radius: 25px;
+  font-weight: 600;
+  padding: 10px 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+.btn-gradient {
+  background: linear-gradient(45deg, #5142fc 0%, #8f7ffa 100%);
+  color: #fff;
+}
+
+.btn-gradient:hover {
+  background: linear-gradient(45deg, #8f7ffa 0%, #5142fc 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(81, 66, 252, 0.25);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid #5142fc;
+  color: #5142fc;
+}
+
+.btn-outline:hover {
+  background: rgba(81, 66, 252, 0.1);
+  color: #fff;
+}
+
+.button-group {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+textarea.form-input {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.profile-card {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(81, 66, 252, 0.3);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(81, 66, 252, 0.5);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .profile-card {
+    padding: 20px;
+  }
+
+  .profile-image-container {
+    width: 150px;
+    height: 150px;
+  }
+
+  .user-name {
+    font-size: 20px;
+  }
+
+  .user-occupation {
+    font-size: 14px;
+  }
+
+  .btn {
+    font-size: 14px;
+    padding: 8px 16px;
+  }
+}
+
+@media (max-width: 576px) {
+  .profile-card {
+    padding: 15px;
+  }
+
+  .profile-image-container {
+    width: 120px;
+    height: 120px;
+  }
+
+  .user-name {
+    font-size: 18px;
+  }
+
+  .user-occupation {
+    font-size: 12px;
+  }
+
+  .btn {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+
+  .button-group {
+    flex-direction: column;
+  }
+}
+
+/* Additional styles for better visual hierarchy */
+.profile-section {
+  margin-bottom: 30px;
+}
+
+.profile-section-title {
+  font-size: 18px;
+  color: #5142fc;
+  margin-bottom: 15px;
+  border-bottom: 1px solid rgba(81, 66, 252, 0.3);
+  padding-bottom: 5px;
+}
+
+/* Hover effects */
+.profile-field:hover .field-value {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.profile-image-container:hover .profile-image {
+  transform: scale(1.05);
+}
+
+/* Transition for smooth editing mode switch */
+.profile-field .field-value,
+.profile-field .form-input {
+  transition: all 0.3s ease;
+}
+
+/* Style for readonly inputs when not editing */
+.field-value {
+  font-weight: 500;
+}
+
+/* Add a glow effect to the profile image on hover */
+.profile-image-container:hover {
+  box-shadow: 0 0 30px rgba(81, 66, 252, 0.5);
+}
+
+/* Add a card-like effect to form inputs */
+.form-input {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Add some space between rows */
+.row + .row {
+  margin-top: 20px;
+}
+
+/* Add a subtle animation to icons */
+.profile-field label svg {
+  transition: transform 0.3s ease;
+}
+
+.profile-field:hover label svg {
+  transform: scale(1.2);
+}
+
+/* Add a pulsating animation to the total sales value */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.total-sales .field-value {
+  animation: pulse 2s infinite;
+  display: inline-block;
+}
+
+/* Style for links */
+a {
+  color: #5142fc;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+a:hover {
+  color: #8f7ffa;
+  text-decoration: underline;
+}

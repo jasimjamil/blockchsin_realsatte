@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Briem+Hand&display=swap');
+
+.header {
+  width: 100%;
+  height: 70px;
+  line-height: 70px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1111111;
+  background: linear-gradient(to right, #141e30, #243b55);
+  transition: background 0.3s ease;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  width: 100px;
+}
+.nav__link.active {
+  color: #FF69B4; /* Pink color for active state */
+}
+
+.brand-name {
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-left: 2px; /* Decreased margin for closer proximity */
+  font-family: 'Briem Hand', sans-serif;
+  background: linear-gradient(to right, #2C92C8, #7C7FF8, #A967DD, #3453BB, #7E5FCF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-shift 3s linear infinite;
+}
+
+@keyframes gradient-shift {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+.nav__list {
+  display: flex;
+  align-items: center;
+  column-gap: 2.7rem;
+}
+
+.nav__item a {
+  text-decoration: none;
+  color: #fff;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+.nav__item a::before {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #e250e5;
+  transition: width 0.3s ease;
+}
+
+.nav__item a:hover::before,
+.nav__item a.active::before {
+  width: 100%;
+}
+
+.header__shrink {
+  background: #141414;
+  box-shadow: 3px 3px 6px -3px #e250e5;
+}
+
+.nav__right .btn {
+  padding: 6px 28px;
+  border: 1px solid #5142fc;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.nav__right .btn a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.mobile__menu {
+  color: #fff;
+  font-size: 1.3rem;
+  display: none;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.mobile__menu:hover {
+  transform: scale(1.2);
+}
+
+@media only screen and (max-width: 767px) {
+  .header {
+    height: 60px;
+    line-height: 60px;
+  }
+
+  .logo img {
+    width: 50px;
+  }
+
+  .brand-name {
+    font-size: 1.5rem;
+  }
+
+  .nav__menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(20, 20, 31, 0.75);
+    z-index: 22222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: right 0.3s ease;
+  }
+
+  .active__menu {
+    right: 0;
+  }
+
+  .nav__list {
+    flex-direction: column;
+    padding-top: 20px;
+  }
+
+  .nav__item a {
+    display: block;
+    padding: 15px;
+    font-size: 0.9rem;
+  }
+
+  .mobile__menu {
+    display: block;
+  }
+
+  .nav__right .btn {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+    margin-right: 10px;
+  }
+}

@@ -1,0 +1,158 @@
+.tokenized-assets {
+    padding: 40px 0;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+  }
+  
+  .section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 30px;
+    text-align: center;
+    position: relative;
+  }
+  
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    background-color: #667eea;
+    margin: 10px auto 0;
+  }
+  
+  .asset-card {
+    margin-bottom: 30px;
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+  }
+  
+  .asset-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  }
+  
+  .asset-image-container {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .asset-card img {
+    transition: transform 0.3s ease;
+  }
+  
+  .asset-card:hover img {
+    transform: scale(1.1);
+  }
+  
+  .asset-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  .asset-card:hover .asset-overlay {
+    opacity: 1;
+  }
+  
+  .expand-icon {
+    color: white;
+    font-size: 2rem;
+  }
+  
+  .asset-card .card-body {
+    padding: 15px;
+  }
+  
+  .asset-card .card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  
+  .asset-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+  }
+  
+  .asset-price {
+    color: #667eea;
+    font-weight: 600;
+  }
+  
+  .asset-likes {
+    color: #e74c3c;
+  }
+  
+  .modal-content {
+    border-radius: 15px;
+    overflow: hidden;
+  }
+  
+  .modal-header {
+    background-color: #667eea;
+    color: white;
+    border-bottom: none;
+  }
+  
+  .modal-title {
+    font-weight: 600;
+  }
+  
+  .modal-body {
+    padding: 20px;
+  }
+  
+  .asset-modal-details {
+    margin-top: 20px;
+  }
+  
+  .modal-footer {
+    border-top: none;
+  }
+  
+  .btn-primary {
+    background-color: #667eea;
+    border-color: #667eea;
+  }
+  
+  .btn-primary:hover {
+    background-color: #5a6edb;
+    border-color: #5a6edb;
+  }
+  
+  @media (max-width: 768px) {
+    .section-title {
+      font-size: 2rem;
+    }
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .asset-card {
+    animation: fadeInUp 0.5s ease-out;
+  }
+  

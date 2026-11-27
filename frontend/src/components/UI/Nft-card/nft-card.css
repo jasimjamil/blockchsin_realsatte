@@ -1,0 +1,76 @@
+@media only screen and (max-width: 576px) {
+  .nft__title {
+    font-size: 0.8rem !important;
+  }
+
+  .creator__info h6 {
+    font-size: 0.5rem !important;
+  }
+
+  .creator__info p {
+    font-size: 0.6rem !important;
+  }
+
+  .bid__btn {
+    padding: 4px 16px !important;
+    font-size: 0.6rem !important;
+  }
+
+  .history__link a {
+    font-size: 0.5rem !important;
+  }
+}
+
+.nft__img {
+  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+  width: 100%;
+  height: 300px;
+  position: relative;
+}
+
+.nft__img img {
+  transition: transform 0.3s ease;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.single__nft__card {
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.single__nft__card:hover {
+  transform: translateY(-5px);
+}
+
+.nft__img img:hover {
+  transform: scale(1.05);
+}
+
+.bid__btn {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.bid__btn:hover {
+  background-color: #fff;
+  color: #5142fc;
+}
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+

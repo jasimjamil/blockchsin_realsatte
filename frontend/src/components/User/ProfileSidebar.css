@@ -1,0 +1,197 @@
+/* ProfileSidebar.css */
+.profile-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 300px;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+  z-index: 1000;
+  overflow-y: auto;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-sidebar-toggle-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: rgba(15, 23, 42, 0.9);
+  border: none;
+  color: #e2e8f0;
+  font-size: 24px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 1001;
+  transition: all 0.3s ease;
+}
+
+.profile-sidebar-toggle-btn:hover {
+  background: rgba(30, 41, 59, 0.9);
+  box-shadow: 0 0 15px rgba(96, 165, 250, 0.5);
+}
+
+.sidebar-header {
+  text-align: center;
+  margin-bottom: 30px;
+  padding-top: 20px;
+}
+
+.user-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  margin-bottom: 15px;
+  border: 3px solid #60a5fa;
+  box-shadow: 0 0 15px rgba(96, 165, 250, 0.5);
+}
+
+.sidebar-header h2 {
+  font-size: 24px;
+  color: #60a5fa;
+  margin-bottom: 10px;
+}
+
+.sidebar-header p {
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+.profile-sidebar nav {
+  flex-grow: 1;
+  margin-top: 20px;
+}
+
+.profile-sidebar ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.profile-sidebar li {
+  margin-bottom: 15px;
+}
+
+.profile-sidebar li a {
+  display: flex;
+  align-items: center;
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 18px;
+  transition: all 0.3s ease;
+  padding: 12px 15px;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-sidebar li a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #60a5fa;
+}
+
+.profile-sidebar li a svg {
+  margin-right: 15px;
+  font-size: 20px;
+  transition: transform 0.5s ease;
+}
+
+.profile-sidebar li a:hover svg {
+  transform: rotate(360deg);
+}
+
+.profile-sidebar li a.active {
+  background: rgba(96, 165, 250, 0.2);
+  color: #60a5fa;
+}
+
+.profile-sidebar li a::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, rgba(96, 165, 250, 0.2), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+}
+
+.profile-sidebar li a:hover::after {
+  transform: translateX(0);
+}
+
+.notification-badge {
+  background-color: #ef4444;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 12px;
+  margin-left: auto;
+}
+
+.logout-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 20px;
+}
+
+.logout-button:hover {
+  background-color: rgba(239, 68, 68, 0.3);
+}
+
+.logout-button svg {
+  margin-right: 10px;
+}
+
+@media (max-width: 768px) {
+  .profile-sidebar {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .profile-sidebar-toggle-btn {
+    top: 10px;
+    left: 10px;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.profile-sidebar li {
+  animation: fadeInUp 0.5s ease forwards;
+  opacity: 0;
+}
+
+.profile-sidebar li:nth-child(1) { animation-delay: 0.1s; }
+.profile-sidebar li:nth-child(2) { animation-delay: 0.2s; }
+.profile-sidebar li:nth-child(3) { animation-delay: 0.3s; }
+.profile-sidebar li:nth-child(4) { animation-delay: 0.4s; }
+.profile-sidebar li:nth-child(5) { animation-delay: 0.5s; }
+.profile-sidebar li:nth-child(6) { animation-delay: 0.6s; }
+.profile-sidebar li:nth-child(7) { animation-delay: 0.7s; }
+.profile-sidebar li:nth-child(8) { animation-delay: 0.8s; }

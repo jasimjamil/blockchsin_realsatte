@@ -1,0 +1,118 @@
+@import url("https://fonts.googleapis.com/css?family=Fira+Sans:400,500,600,700,800");
+
+.contact-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(to right, #141e30, #243b55);
+  padding: 40px 20px;
+}
+
+.form__box {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  max-width: 600px;
+  width: 100%;
+  padding: 40px;
+  backdrop-filter: blur(10px);
+}
+
+.contact-title {
+  color: #fff;
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.form-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.form-control {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: #fff;
+  padding: 10px 15px;
+  border-radius: 5px;
+  font-size: 1rem;
+  font-family: "Fira Sans", sans-serif;
+  margin-bottom: 20px;
+  transition: box-shadow 0.3s;
+}
+
+.form-control:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(226, 80, 229, 0.4);
+}
+
+.form-control::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.btn__form2 {
+  background: #e250e5;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  width: 100%;
+  transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+
+.btn__form2:hover {
+  background: #c91dc9;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 15px rgba(201, 29, 201, 0.5);
+}
+
+@media only screen and (max-width: 768px) {
+  .contact-title {
+    font-size: 1.6rem;
+  }
+
+  .form-label {
+    font-size: 0.9rem;
+  }
+
+  .form-control {
+    font-size: 0.9rem;
+    padding: 8px 12px;
+  }
+
+  .btn__form2 {
+    font-size: 0.9rem;
+    padding: 8px 16px;
+  }
+}
+
+@media only screen and (max-width: 576px) {
+  .form__box {
+    padding: 30px;
+  }
+
+  .contact-title {
+    font-size: 1.4rem;
+  }
+
+  .form-label {
+    font-size: 0.8rem;
+  }
+
+  .form-control {
+    font-size: 0.8rem;
+    padding: 6px 10px;
+  }
+
+  .btn__form2 {
+    font-size: 0.8rem;
+    padding: 6px 12px;
+  }
+}

@@ -1,0 +1,134 @@
+.hero__section {
+  margin-top: 120px;
+  background: linear-gradient(to right, #141e30, #243b55);
+  padding: 60px 0;
+}
+
+.hero__content h2 {
+  line-height: 55px;
+  font-size: 2.5rem;
+  color: #fff;
+}
+
+.hero__content h2 span {
+  background: linear-gradient(to right, #e250e5, #c91dc9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-left: 7px !important;
+  display: inline-block;
+}
+
+.hero__content p {
+  color: #fff;
+  opacity: 0.8;
+  margin-top: 20px;
+}
+
+.hero__btns {
+  margin-top: 40px;
+}
+
+.explore__btns,
+.create__btns {
+  outline: none;
+  padding: 7px 25px !important;
+  font-size: 0.9rem;
+  border: 1px solid #e250e5 !important;
+  border-radius: 50px;
+  background: transparent !important;
+  color: #fff !important;
+  transition: background 0.3s;
+}
+
+.explore__btns:hover,
+.create__btns:hover {
+  background: #e250e5 !important;
+}
+
+.explore__btns i,
+.create__btns i {
+  color: #fff;
+  font-size: 1rem;
+}
+
+.explore__btns a,
+.create__btns a {
+  text-decoration: none;
+  color: #fff;
+}
+
+.hero__img {
+  width: 400px;
+  margin-left: auto;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.hero__img img {
+  border-radius: 7px;
+  transform: rotateY(10deg) translateZ(-30px);
+  transition: transform 0.5s ease-in-out;
+}
+
+.hero__img:hover img {
+  transform: rotateY(0deg) translateZ(0);
+}
+
+@media only screen and (max-width: 992px) {
+  .hero__img {
+    width: 300px;
+  }
+
+  .hero__section {
+    margin-top: 90px;
+  }
+
+  .hero__content h2 {
+    font-size: 1.5rem;
+    line-height: 40px;
+  }
+
+  .hero__content p {
+    font-size: 0.8rem;
+    line-height: 25px;
+  }
+
+  .create__btns,
+  .explore__btns {
+    padding: 4px 25px !important;
+  }
+
+  .create__btns a,
+  .explore__btns a {
+    font-size: 0.7rem;
+  }
+}
+
+@media only screen and (max-width: 576px) {
+  .hero__img {
+    width: 100%;
+    margin: auto;
+    margin-top: 50px;
+  }
+
+  .hero__content h2 {
+    font-size: 1.2rem;
+    line-height: 30px;
+  }
+
+  .hero__content p {
+    font-size: 0.7rem;
+    line-height: 20px;
+  }
+
+  .create__btns,
+  .explore__btns {
+    padding: 3px 20px !important;
+    font-size: 0.6rem;
+  }
+
+  .create__btns i,
+  .explore__btns i {
+    font-size: 0.8rem;
+  }
+}
