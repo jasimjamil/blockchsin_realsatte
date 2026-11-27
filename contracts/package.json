@@ -10,7 +10,9 @@
     "flatten": "hardhat flatten contracts/MilkiyatRegistry.sol > remix/MilkiyatRegistry.flat.sol",
     "deploy:fuji": "hardhat run scripts/deploy.js --network fuji",
     "setup:demo:fuji": "hardhat run scripts/setup-demo.js --network fuji",
-    "setup:demo:local": "hardhat run scripts/setup-demo.js --network localhost"
+    "setup:demo:local": "hardhat run scripts/setup-demo.js --network localhost",
+    "inspect:fuji": "hardhat run scripts/inspect.js --network fuji",
+    "inspect:local": "hardhat run scripts/inspect.js --network localhost"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox": "^5.0.0",
