@@ -11,7 +11,7 @@ import './ProfileSidebar.css';
 
 const ProfileSidebar = ({ isOpen, toggleSidebar }) => {
   const location = useLocation();
-  const [notifications, setNotifications] = useState(3); // Example notification count
+  const [notifications] = useState(3); // Example notification count
 
   const sidebarVariants = {
     open: { 

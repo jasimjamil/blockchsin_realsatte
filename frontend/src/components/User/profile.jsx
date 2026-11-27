@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Container, Row, Col, Form } from 'react-bootstrap';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaUser, FaBirthdayCake, FaGraduationCap, FaBriefcase, FaGlobe, FaTwitter, FaLinkedin, FaGithub, FaLanguage, FaCog, FaEthereum, FaPaintBrush, FaFileContract, FaCamera } from 'react-icons/fa';
+import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaUser, FaBirthdayCake, FaGraduationCap, FaGlobe, FaTwitter, FaLinkedin, FaEthereum, FaPaintBrush, FaFileContract, FaCamera } from 'react-icons/fa';
 import './profile.css';
 
 const Profile = () => {
@@ -59,7 +59,6 @@ const Profile = () => {
   };
 
   const MotionInput = motion(Form.Control);
-  const MotionTextArea = motion(Form.Control);
 
   return (
     <div className="profile-page">

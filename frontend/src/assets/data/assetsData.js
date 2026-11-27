@@ -6,8 +6,6 @@ import img04 from "../images/home4.jpeg";
 import img05 from "../images/home5.jpeg";
 import img06 from "../images/home6.jpeg";
 import img07 from "../images/home7.jpeg";
-import img08 from "../images/home8.jpeg";
-import img09 from "../images/home7.jpeg";
 
 export const assets = [
   {
