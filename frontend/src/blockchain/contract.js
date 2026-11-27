@@ -3,7 +3,7 @@ import abi from "./MilkiyatRegistry.abi.json";
 import { CHAIN, CONTRACT_ADDRESS } from "./config";
 
 let readProvider;
-const getReadProvider = () => {
+export const getReadProvider = () => {
   if (!readProvider) readProvider = new JsonRpcProvider(CHAIN.rpcUrl, CHAIN.chainId, { staticNetwork: true });
   return readProvider;
 };

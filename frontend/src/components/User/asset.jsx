@@ -8,6 +8,7 @@ import { getReadContract, readableError } from "../../blockchain/contract";
 import { loadPropertyViews } from "../../services/propertyView";
 import { listApplications } from "../../services/store";
 import PropertyCard from "../Milkiyat/PropertyCard";
+import ApplicationTimeline from "../Milkiyat/ApplicationTimeline";
 import { ChainNotice, ConnectPrompt, Loading } from "../Milkiyat/Notices";
 import "../Milkiyat/milkiyat.css";
 
@@ -55,13 +56,14 @@ const Assets = () => {
             <div className="mk-card" style={{ marginBottom: 26 }}>
               <h5>Applications</h5>
               {apps.map((a) => (
-                <div key={a.id} style={{ display: "flex", justifyContent: "space-between", padding: "8px 0", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
-                  <span>
-                    {a.plotId}, {a.city} <span className="mk-muted">· {a.location}</span>
-                  </span>
-                  <span className={`mk-badge mk-badge-${a.status}`}>
-                    {a.status === "pending" ? "Waiting for registrar" : a.status}
-                  </span>
+                <div key={a.id} style={{ padding: "14px 0", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
+                  <div style={{ marginBottom: 12 }}>
+                    <strong>
+                      {a.plotId}, {a.city}
+                    </strong>{" "}
+                    <span className="mk-muted">· {a.location} · {a.id}</span>
+                  </div>
+                  <ApplicationTimeline status={a.status} tokenId={a.tokenId} />
                 </div>
               ))}
             </div>

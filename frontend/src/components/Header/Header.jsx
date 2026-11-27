@@ -4,7 +4,7 @@ import { NavLink, Link } from "react-router-dom";
 import logoImage from '../../assets/images/logo-removebg-preview.png';
 import { useWallet } from "../../context/WalletContext";
 import { CHAIN, CONTRACT_ADDRESS, explorerAddress } from "../../blockchain/config";
-import { shortAddress } from "../../blockchain/contract";
+import RoleSwitcher from "../Milkiyat/RoleSwitcher";
 import "./header.css";
 
 const NAV__LINKS = [
@@ -36,21 +36,6 @@ const Header = () => {
   const toggleMenu = () => menuRef.current.classList.toggle("active__menu");
 
   const links = wallet.isRegistrar ? [...NAV__LINKS, { display: "Registrar", url: "/registrar" }] : NAV__LINKS;
-
-  const walletLabel = !wallet.hasWallet
-    ? "Install Core Wallet"
-    : !wallet.account
-    ? wallet.connecting
-      ? "Connecting…"
-      : "Connect Wallet"
-    : !wallet.onRightChain
-    ? "Switch to Fuji"
-    : shortAddress(wallet.account);
-
-  const onWalletClick = () => {
-    if (wallet.account && !wallet.onRightChain) return wallet.switchNetwork();
-    if (!wallet.account) return wallet.connect();
-  };
 
   return (
     <header className="header" ref={headerRef}>
@@ -86,17 +71,7 @@ const Header = () => {
               <span className="network-dot" />
               <span className="network-label">{CHAIN.chainId === 31337 ? "Local chain" : "Fuji"}</span>
             </a>
-            <button
-              className="btn d-flex align-items-center gap-2"
-              onClick={onWalletClick}
-              title={wallet.account ? `${wallet.account} on ${CHAIN.name}` : "Connect Core Wallet"}
-            >
-              <i className="ri-wallet-line"></i>
-              <span style={{ color: "#fff" }}>{walletLabel}</span>
-              {wallet.isRegistrar && wallet.onRightChain && (
-                <span className="mk-badge mk-badge-approved wallet-role" style={{ marginLeft: 4 }}>Registrar</span>
-              )}
-            </button>
+            <RoleSwitcher />
             <span className="mobile__menu" onClick={toggleMenu}>
               <i className="ri-menu-line"></i>
             </span>

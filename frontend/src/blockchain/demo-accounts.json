@@ -1,0 +1,13 @@
+{
+  "_note": "Public ADDRESSES of the demo accounts used by Demo Mode (no private keys here). Keys come from REACT_APP_DEMO_*_KEY env vars.",
+  "43113": {
+    "owner": "0xFBB0Ef79Aa68257E585eeD6316A8F42D5995c098",
+    "registrar": "0x9C217E850Bed524DaCb0295e887292dd3421D101",
+    "buyer": "0x66126D7625AC6e698F2c58881C22803435Ffa1da"
+  },
+  "31337": {
+    "owner": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+    "registrar": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+    "buyer": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc"
+  }
+}

@@ -151,6 +151,31 @@ Agar applications **doosre devices** pe bhi dikhani hain:
 
 ---
 
+## 🧪 Demo Mode (judges try it without MetaMask)
+
+The website has built-in **demo accounts** (Owner, Registrar, Buyer). Anyone opening the link can pick a role from the top bar and try the whole flow, **no wallet needed**. The transactions are real Fuji transactions.
+
+**One-time setup (5 min):**
+
+1. **Give the demo registrar permission + send it test AVAX** (uses your deployer key, the one saved with `npx hardhat vars set FUJI_PRIVATE_KEY`):
+```bash
+cd contracts
+npm run setup:demo:fuji
+```
+✅ It grants the REGISTRAR role to the demo registrar and tops up the 3 demo accounts (~0.29 AVAX total).
+
+2. **Add the 3 demo keys** (you get them in a separate file, never commit them):
+   - Locally: put them in `frontend/.env`, then restart `npm start`
+   - Vercel: Project → Settings → **Environment Variables** → add `REACT_APP_DEMO_OWNER_KEY`, `REACT_APP_DEMO_REGISTRAR_KEY`, `REACT_APP_DEMO_BUYER_KEY` → **Redeploy**
+
+✅ The top bar now shows **DEMO · Owner** and a purple **Demo Mode** bar.
+
+> These are throwaway testnet accounts. Anyone with the link can use them, which is fine for a demo, but they only hold a little test AVAX. If they run out, run `npm run setup:demo:fuji` again (after getting AVAX from the faucet).
+
+**Judge flow:** Register → **Fill with sample data** → Submit → **Next: review as Registrar** → **Review application** (PDF + checklist) → **Approve & record** → Verify with the downloaded original / forged deed → Owner lists → Buyer buys.
+
+---
+
 ## 🎤 Demo script (3–4 min)
 
 | # | Account (Core mein switch karo) | Kya karna hai | Judges kya dekhenge |

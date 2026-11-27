@@ -9,7 +9,8 @@ import { getReadContract, getWriteContract, readableError, shortAddress } from "
 import { useTx } from "../context/TxContext";
 import { listApplications, saveOffchainProperty, updateApplication } from "../services/store";
 import { placeholderImage } from "../services/propertyView";
-import { openFile } from "../utils/openFile";
+import ReviewModal from "../components/Milkiyat/ReviewModal";
+import { STORE_MODE } from "../services/store";
 import { ChainNotice, ConnectPrompt, Loading } from "../components/Milkiyat/Notices";
 import "../components/Milkiyat/milkiyat.css";
 
@@ -44,6 +45,7 @@ const Registrar = () => {
   const [apps, setApps] = useState(null);
   const [tab, setTab] = useState("pending");
   const [busyId, setBusyId] = useState("");
+  const [reviewing, setReviewing] = useState(null);
 
   const load = useCallback(async () => {
     try {
@@ -151,12 +153,24 @@ const Registrar = () => {
             </div>
           )}
 
-          <div className="mk-tabs">
-            {TABS.map((t) => (
-              <button key={t} className={`mk-tab ${tab === t ? "active" : ""}`} onClick={() => setTab(t)}>
-                {t.charAt(0).toUpperCase() + t.slice(1)} ({(apps || []).filter((a) => a.status === t).length})
-              </button>
-            ))}
+          <div className="mk-reg-stats">
+            {TABS.map((t) => {
+              const icons = { pending: "ri-time-line", approved: "ri-shield-check-line", rejected: "ri-close-circle-line" };
+              const colors = { pending: "#ffc371", approved: "#4ee0a3", rejected: "#ff8293" };
+              return (
+                <button key={t} className={`mk-reg-stat ${tab === t ? "active" : ""}`} onClick={() => setTab(t)}>
+                  <i className={icons[t]} style={{ color: colors[t], fontSize: "1.3rem" }} />
+                  <div className="num">{(apps || []).filter((a) => a.status === t).length}</div>
+                  <div className="mk-muted">{t.charAt(0).toUpperCase() + t.slice(1)}</div>
+                </button>
+              );
+            })}
+          </div>
+          <div className="d-flex justify-content-between align-items-center" style={{ marginBottom: 14 }}>
+            <span className="mk-muted" style={{ fontSize: "0.85rem" }}>
+              <i className="ri-database-2-line" />{" "}
+              {STORE_MODE === "firebase" ? "Applications from the cloud database" : "Applications saved in this browser"}
+            </span>
             <button className="mk-tab" onClick={load}>
               <i className="ri-refresh-line" /> Refresh
             </button>
@@ -212,11 +226,9 @@ const Registrar = () => {
                   </dl>
                 </div>
                 <div className="mk-app-actions">
-                  {app.deedUrl && (
-                    <button className="mk-btn mk-btn-ghost" onClick={() => openFile(app.deedUrl)}>
-                      <i className="ri-file-text-line" /> View deed
-                    </button>
-                  )}
+                  <button className="mk-btn mk-btn-primary" onClick={() => setReviewing(app)}>
+                    <i className="ri-file-search-line" /> {app.status === "pending" ? "Review application" : "View deed"}
+                  </button>
                   {app.status === "pending" && (
                     <>
                       <button className="mk-btn mk-btn-success" disabled={busyId === app.id} onClick={() => approve(app)}>
@@ -246,6 +258,23 @@ const Registrar = () => {
             ))
           )}
         </>
+      )}
+      {reviewing && (
+        <ReviewModal
+          app={reviewing}
+          busy={busyId === reviewing.id}
+          onClose={() => setReviewing(null)}
+          onApprove={async () => {
+            const app = reviewing;
+            setReviewing(null);
+            await approve(app);
+          }}
+          onReject={async () => {
+            const app = reviewing;
+            setReviewing(null);
+            await reject(app);
+          }}
+        />
       )}
     </div>
   );
