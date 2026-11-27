@@ -5,8 +5,9 @@ import { getReadContract } from "../blockchain/contract";
 
 const WalletContext = createContext(null);
 
-// Prefer Core Wallet (Avalanche-native), fall back to any injected wallet (MetaMask...).
-const getInjected = () => (typeof window !== "undefined" ? window.avalanche || window.ethereum : undefined);
+// Use the browser's main wallet (window.ethereum: MetaMask, or Core when it's the only/default wallet).
+// window.avalanche is only a fallback, so having both Core and MetaMask installed doesn't hang on Core.
+const getInjected = () => (typeof window !== "undefined" ? window.ethereum || window.avalanche : undefined);
 
 export function WalletProvider({ children }) {
   const [account, setAccount] = useState("");
