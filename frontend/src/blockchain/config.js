@@ -24,7 +24,8 @@ const CHAINS = {
 const chainId = Number(process.env.REACT_APP_CHAIN_ID || 43113);
 
 export const CHAIN = CHAINS[chainId] || CHAINS[43113];
-export const CONTRACT_ADDRESS = addresses[String(CHAIN.chainId)] || "";
+// Address can also come from frontend/.env (REACT_APP_CONTRACT_ADDRESS) without editing code.
+export const CONTRACT_ADDRESS = (process.env.REACT_APP_CONTRACT_ADDRESS || addresses[String(CHAIN.chainId)] || "").trim();
 export const IS_DEPLOYED = /^0x[0-9a-fA-F]{40}$/.test(CONTRACT_ADDRESS);
 
 export const explorerTx = (hash) => (CHAIN.explorer && hash ? `${CHAIN.explorer}/tx/${hash}` : "");

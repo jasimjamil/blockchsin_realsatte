@@ -4,7 +4,7 @@ import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { MapContainer, TileLayer, CircleMarker, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
-import { parseEther } from "ethers";
+import { isAddress, parseEther } from "ethers";
 import { toast } from "react-toastify";
 import { useWallet } from "../../context/WalletContext";
 import { CITY_COORDS, CONTRACT_ADDRESS, explorerAddress, explorerTx } from "../../blockchain/config";
@@ -22,6 +22,8 @@ const ShowDetails = () => {
   const [price, setPrice] = useState("");
   const [busy, setBusy] = useState(false);
   const [lastTx, setLastTx] = useState("");
+  const [newOwner, setNewOwner] = useState("");
+  const [reason, setReason] = useState("Inheritance (wirasat)");
 
   const load = useCallback(async () => {
     try {
@@ -213,6 +215,42 @@ const ShowDetails = () => {
               <h4>Chain of title</h4>
               <OwnershipHistory history={history} />
             </div>
+
+            {wallet.isRegistrar && (
+              <div className="mk-card" style={{ marginBottom: 22, borderColor: "rgba(31,169,113,0.5)" }}>
+                <h5>
+                  <i className="ri-government-line" /> Registrar: transfer ownership
+                </h5>
+                <p className="mk-muted">
+                  For inheritance, court orders or gifts. The transfer is added to the history; nothing old is erased.
+                </p>
+                <div className="mk-field" style={{ marginBottom: 10 }}>
+                  <label>New owner wallet</label>
+                  <input value={newOwner} onChange={(e) => setNewOwner(e.target.value.trim())} placeholder="0x…" />
+                </div>
+                <div className="mk-field" style={{ marginBottom: 14 }}>
+                  <label>Reason</label>
+                  <select value={reason} onChange={(e) => setReason(e.target.value)}>
+                    <option>Inheritance (wirasat)</option>
+                    <option>Court order</option>
+                    <option>Gift (hiba)</option>
+                    <option>Record correction</option>
+                  </select>
+                </div>
+                <button
+                  className="mk-btn mk-btn-success mk-btn-block"
+                  disabled={busy || !isAddress(newOwner)}
+                  onClick={() =>
+                    send("Ownership transferred by registrar", (c) =>
+                      c.registrarTransfer(property.tokenId, newOwner, reason)
+                    )
+                  }
+                >
+                  Transfer ownership
+                </button>
+                {newOwner && !isAddress(newOwner) && <div className="mk-hint">Enter a valid wallet address.</div>}
+              </div>
+            )}
 
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
               <Link className="mk-btn mk-btn-primary" to={`/certificate/${property.tokenId}`}>

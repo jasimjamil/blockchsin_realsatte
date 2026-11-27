@@ -21,7 +21,6 @@ import Profile from "../components/User/profile";
 import Asset from "../components/User/asset";
 import ShowDetails from "../components/User/showDetail"; 
 import AddAsset from "../components/User/addAsset";
-import TokenizedAssets from "../components/User/TokenizedAssets";
 import PendingAssets from "../components/User/pendingAssets";
 import Verify from "../pages/Verify";
 import Registrar from "../pages/Registrar";

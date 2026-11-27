@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import HeroSection from '../components/UI/HeroSection';
 import StepSection from '../components/UI/Step-section/StepSection';
 import Loader from '../components/Loader/Loader';
-import { ProblemSection, RecentProperties } from '../components/Milkiyat/HomeSections';
+import { ActivityFeed, ProblemSection, RecentProperties } from '../components/Milkiyat/HomeSections';
 
 const Home = () => {
   const [loading, setLoading] = useState(true);
@@ -28,6 +28,7 @@ const Home = () => {
           <ProblemSection />
           <StepSection />
           <RecentProperties />
+          <ActivityFeed />
         </motion.div>
       )}
     </AnimatePresence>

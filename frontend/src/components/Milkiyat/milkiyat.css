@@ -406,3 +406,22 @@
     height: 180px;
   }
 }
+
+/* activity feed rows */
+.mk-activity-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  color: #fff;
+  text-decoration: none;
+}
+.mk-activity-row:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.03);
+}
+@media (max-width: 600px) {
+  .mk-activity-row {
+    flex-wrap: wrap;
+  }
+}

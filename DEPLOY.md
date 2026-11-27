@@ -54,6 +54,8 @@ File [`frontend/src/blockchain/addresses.json`](frontend/src/blockchain/addresse
 }
 ```
 
+**Ya** code badle baghair: `frontend/.env` file banao aur usme likho `REACT_APP_CONTRACT_ADDRESS=0xAAPKA_ADDRESS`, phir `npm start` dobara chalao.
+
 Phir commit aur push karo (ya address mujhe bhej do, main daal doonga. Address public hota hai, share karna safe hai).
 
 ## Step 5: Website chalao (laptop pe)
@@ -92,7 +94,9 @@ Agar applications **doosre devices** pe bhi dikhani hain:
 | 5 | Koi bhi | Verify page pe **asli PDF** upload karo, phir **edited PDF** | ✅ Original / ❌ Tampered |
 | 6 | Owner | Property page → **List for sale** (0.1 AVAX) | Market mein listing |
 | 7 | Buyer | Property page → **Buy** → Approve | Paisa aur ownership ek transaction mein, history mein 2 owners |
-| 8 | Koi bhi | **Ownership certificate** → QR code | Printable certificate |
+| 8 | Registrar | Property page → **Registrar: transfer ownership** → reason "Inheritance (wirasat)" | History mein 3rd entry: "Registrar transfer" |
+| 9 | Koi bhi | **Ownership certificate** → QR code | Printable certificate |
+| 10 | Koi bhi | **Home** → neeche "Live activity" | Saari registrations, sales aur transfers |
 
 **Tips:**
 - Tampered PDF banane ke liye asli PDF ki copy bana kar usme ek letter badal do (ya koi doosri file use karo)
@@ -103,6 +107,8 @@ Agar applications **doosre devices** pe bhi dikhani hain:
 ---
 
 ## 🛠 Developers: local blockchain pe chalana
+
+> ⚠️ Pehle `npm install` zaroor chalao. Warna `npx` internet se Hardhat ka doosra version (3) uthata hai aur error deta hai: "HHE22: non-local installation of Hardhat".
 
 ```bash
 cd contracts
@@ -122,4 +128,5 @@ Phir `frontend/.env.local` mein `REACT_APP_CHAIN_ID=31337` likho, aur Core/MetaM
 | "Wrong network" | Header mein button dabao, Core Fuji pe switch ho jayega. Testnet Mode on hona chahiye |
 | "Only the registrar wallet can do this" | Core mein woh account select karo jis se contract deploy kiya tha |
 | "Not enough AVAX" | Faucet se aur AVAX lo |
+| `HHE22: non-local installation of Hardhat` | `contracts` folder mein pehle `npm install` chalao, phir `npx hardhat test` |
 | Registrar ko application nazar nahi aa rahi | Firebase ke baghair applications sirf **usi browser** mein hoti hain. Owner aur Registrar dono ek hi Chrome mein Core account switch kar ke chalao |

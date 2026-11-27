@@ -2,7 +2,8 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Container } from "reactstrap";
 import { CHAIN, IS_DEPLOYED } from "../../blockchain/config";
-import { getReadContract } from "../../blockchain/contract";
+import { formatAvax, formatDate, getReadContract, shortAddress } from "../../blockchain/contract";
+import { loadRecentActivity } from "../../services/activity";
 import { loadPropertyViews } from "../../services/propertyView";
 import PropertyCard from "./PropertyCard";
 import "./milkiyat.css";
@@ -87,6 +88,69 @@ export const RecentProperties = () => {
             </Link>
           </div>
         )}
+      </Container>
+    </section>
+  );
+};
+
+const ACTIVITY_TEXT = {
+  0: { icon: "ri-government-line", color: "#7c7ff8", verb: "Registered" },
+  1: { icon: "ri-exchange-line", color: "#1fa971", verb: "Sold" },
+  2: { icon: "ri-user-shared-line", color: "#ffc371", verb: "Transferred by registrar" },
+};
+
+/** Live feed of the latest registrations, sales and transfers on the blockchain. */
+export const ActivityFeed = () => {
+  const [items, setItems] = useState(null);
+
+  useEffect(() => {
+    if (!IS_DEPLOYED) return setItems([]);
+    loadRecentActivity()
+      .then(setItems)
+      .catch(() => setItems([]));
+  }, []);
+
+  if (!items || items.length === 0) return null;
+
+  return (
+    <section style={{ padding: "10px 0 50px" }}>
+      <Container>
+        <h3 style={{ color: "#fff", marginBottom: 4 }}>Live activity</h3>
+        <p className="mk-muted" style={{ marginBottom: 20 }}>
+          Every change of ownership is public. Nothing can be hidden or edited later.
+        </p>
+        <div className="mk-card" style={{ padding: "6px 22px" }}>
+          {items.map((a, i) => {
+            const t = ACTIVITY_TEXT[a.kind] || ACTIVITY_TEXT[0];
+            return (
+              <Link
+                key={i}
+                to={`/asset/${a.tokenId}`}
+                className="mk-activity-row"
+                style={{ borderBottom: i < items.length - 1 ? "1px solid rgba(255,255,255,0.08)" : "none" }}
+              >
+                <i className={t.icon} style={{ color: t.color, fontSize: "1.5rem" }} />
+                <div style={{ flex: 1 }}>
+                  <strong>{t.verb}</strong> · Plot {a.property.plotId}, {a.property.city}
+                  <div className="mk-muted">
+                    {a.from ? (
+                      <>
+                        <span className="mk-mono">{shortAddress(a.from)}</span> →{" "}
+                      </>
+                    ) : (
+                      "Owner "
+                    )}
+                    <span className="mk-mono">{shortAddress(a.owner)}</span>
+                    {a.priceWei > 0n && <> · {formatAvax(a.priceWei)} AVAX</>}
+                  </div>
+                </div>
+                <span className="mk-muted" style={{ whiteSpace: "nowrap" }}>
+                  {formatDate(a.timestamp)}
+                </span>
+              </Link>
+            );
+          })}
+        </div>
       </Container>
     </section>
   );
